@@ -4,15 +4,13 @@ Preparing your Project Template is the first and the most crucial step to use ou
 
 This section steps back a little bit and provides a few simpler examples of the Project Templates, probably much better for your first deployments. 
 
-You can start by trying to render it, using your own example inventory file and our Python renderer. Do not forget to specify explicitly the Project Template and the inventory file to use (otherwise it will use the default files coming with the design flavor):
+You can start by trying to render it, using your own example inventory file and our Python renderer. Do not forget to specify explicitly the Project Template and the inventory file to use:
 
 ```
 % ./render_config.py -f bgp-on-loopback -p <project_template> -i <inventory_file>
 ```
 
-``` 
-% ./render_config.py -f bgp-per-overlay -p <project_template> -i <inventory_file>
-```
+All the examples below are done for `release/7.2`, so make sure you are playing with the right branch!
 
 # Single-Hub Region
 
@@ -84,6 +82,45 @@ Project.j2:
 %}
 ```
 
+You need an inventory file to test the rendering, so here it comes (we use the JSON format, but note that we now also support CSV inventories - check the README in the `release/7.2` branch!). 
+
+inventory.json:
+
+```json
+{
+  "Hub": {
+
+    "site1-H1": {
+      "hostname": "site1-H1",
+      "loopback": "10.200.1.253",
+      "profile": "SingleISP",
+      "region": "SuperWAN",
+      "lan_ip": "10.1.0.1/24"
+    }
+
+  },
+
+  "Edge": {
+
+    "site1-1": {
+      "hostname": "site1-1",
+      "loopback": "10.200.1.1",
+      "profile": "SingleISP",
+      "region": "SuperWAN",
+      "lan_ip": "10.0.1.1/24"
+    },
+
+    "site1-2": {
+      "hostname": "site1-2",
+      "loopback": "10.200.1.2",
+      "profile": "SingleISP",
+      "region": "SuperWAN",
+      "lan_ip": "10.0.2.1/24"
+    }
+
+  }
+}
+```
 
 # Dual-Hub Region
 
@@ -174,6 +211,52 @@ Project.j2:
 
   }
 %}
+```
+
+inventory.json:
+
+```json
+{
+  "Hub": {
+
+    "site1-H1": {
+      "hostname": "site1-H1",
+      "loopback": "10.200.1.253",
+      "profile": "DualISP",
+      "region": "SuperWAN",
+      "lan_ip": "10.1.0.1/24"
+    },
+
+    "site1-H2": {
+      "hostname": "site1-H2",
+      "loopback": "10.200.1.254",
+      "profile": "DualISP",
+      "region": "SuperWAN",
+      "lan_ip": "10.2.0.1/24"
+    }    
+
+  },
+
+  "Edge": {
+
+    "site1-1": {
+      "hostname": "site1-1",
+      "loopback": "10.200.1.1",
+      "profile": "DualISP",
+      "region": "SuperWAN",
+      "lan_ip": "10.0.1.1/24"
+    },
+
+    "site1-2": {
+      "hostname": "site1-2",
+      "loopback": "10.200.1.2",
+      "profile": "DualISP",
+      "region": "SuperWAN",
+      "lan_ip": "10.0.2.1/24"
+    }
+
+  }
+}
 ```
 
 # Generic Profiles
@@ -271,6 +354,36 @@ Another interesting feature is that the Jinja Templates will automatically skip 
 ```
 
 Here we introduce two variables - `inet1_interface` and `inet2_interface` - to support sites with two Internet links. But what is interesting is that sites with just a single Internet link can still use this same profile! They simply won't set the value of the `inet2_interface` variable. The Jinja Template will find an interface without a name, hence simply skipping it. 
+
+You could have the following in your inventory.json:
+
+```json
+{
+  "Edge": {
+
+    "dualISP-site": {
+      "hostname": "site1-1",
+      "loopback": "10.200.1.1",
+      "profile": "GenericMultiISP",
+      "region": "SuperWAN",
+      "inet1_interface": "port1",
+      "inet2_interface": "port2",
+      "lan_interface": "port5",
+      "lan_ip": "10.0.1.1/24"
+    },
+
+    "singleISP-site": {
+      "hostname": "site1-2",
+      "loopback": "10.200.1.2",
+      "profile": "GenericMultiISP",
+      "region": "SuperWAN",
+      "inet1_interface": "port1",
+      "lan_interface": "port5",
+      "lan_ip": "10.0.1.1/24"
+    },
+  }
+}
+```
 
 This is how you can make your profiles generic. A single profile can now handle not only differnet hardware models, but also different connectivity options!
 
