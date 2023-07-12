@@ -1,10 +1,10 @@
 # Overview 
 
-Preparing your Project Template is the first and the most crucial step to use our Jinja Templates. As you have probably seen, under each design flavor directory there is an example Project Template (see under `projects/Project.j2`). That's the Project Template used to render a quite complex dual-region deployment. 
+Preparing your Project Template is the first and the most crucial step to use our Jinja Templates. As you have probably seen, under each design flavor directory there are examples of the Project Templates (see under `projects/Project.*.j2`). Some of them are simple, but others are used to render a quite complex dual-region deployment. 
 
-This section steps back a little bit and provides a few simpler examples of the Project Templates, probably much better for your first deployments. 
+This section steps back a little bit and provides a few simpler examples of the Project Templates, step-by-step, probably much better for your first deployments. 
 
-You can start by trying to render it, using your own example inventory file and our Python renderer. Do not forget to specify explicitly the Project Template and the inventory file to use:
+You can start by trying to render these examples, using your own inventory files and our Python renderer. Do not forget to specify explicitly the Project Template and the inventory file to use:
 
 ```
 % ./render_config.py -f bgp-on-loopback -p <project_template> -i <inventory_file>
