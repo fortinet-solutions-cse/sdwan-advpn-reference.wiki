@@ -72,11 +72,10 @@ It's easy to see that we have a problem here... For example, if a Spoke wants to
 
 Similarly, if a Hub has two overlays, ISP1 and ISP2, and a Spoke wants to build a Full-Mesh from "port1" and "port2", this will result in four tunnels, but two of them will be called "H1_ISP1" and the other two - "H1_ISP2". Again, they'll collapse with each other!
 
-Seems like the solution is trivial: we just need to add an index indicating the Spoke's WAN link! 
-Indeed, this is what we have done, but we were hesitant just adding this index for all.
-Why not?
+Seems like the solution is trivial: we just need to add a prefix (or an index) indicating the Spoke's WAN link! 
+But we had to consider the following:
 
-1. The easiest is just to change the naming convention for all, adding this WAN link index. So it would always be:
+1. The easiest would be just to change the naming convention for all, automatically adding a WAN link index. So it would always be:
 
    ``` 
    H<hub_index>_<ol_type>_<wan_index> 
@@ -84,12 +83,17 @@ Why not?
 
    But this wastes two extra characters in the tunnel name, and we know that its length is limited. Plus it will look ugly for those who don't really need those indexes - for example, for those who use the classical INET/MPLS topology or for those who are fine with the 1:1 mapping. 
 
-2. It would be really cool if the Jinja Templates would add the WAN link index _only when needed_. That is, only if otherwise there would be a naming conflict. This is exactly what we have implemented!
+2. We could make it user's responsibility to always configure a certain prefix (or enable the index) when there are naming conflicts. That 
+solves the previous problem, but wouldn't it be really cool if the Jinja Templates were adding the WAN link index automatically and _only when needed_? That is, only if otherwise there would be a naming conflict!
 
 
 # The New Logic
 
-The new changes apply only to the `02-Edge-Overlay.j2` template and only to the "BGP on Loopback" designs ("bgp-on-loopback" and "bgp-on-loopback-multi-vrf").  They are currently implemented only for the `release/7.2` branch. 
+After thinking for a while, we have implemented both options: the automatic (implicit) one and the manual (explicit) one.
+
+The new changes apply only to the "BGP on Loopback" designs ("bgp-on-loopback" and "bgp-on-loopback-multi-vrf").  They are currently implemented only for the `release/7.2` branch. 
+
+## Automatic method
 
 When we build Spoke-to-Hub tunnels, we follow the usual logic, but we are tracking all the generated tunnel names. 
 If a conflict is detected, we add an index to the conflicting name. 
@@ -175,7 +179,7 @@ And here is how you would define a Full-Mesh profile (note how the same WAN inte
 %}
 ```
 
-**RESULT:** The overlay tunnels will be called H1_ISP1, H1_ISP2, H1_ISP1_2 and H1_ISP2_2.
+**RESULT:** The overlay tunnels will be called H1_ISP1, H1_ISP2, H1_ISP2_2 and H1_ISP1_2.
 
 Notes:
 
@@ -185,3 +189,65 @@ there would be a name conflict
 - Note that the indexes do not represent an ordinal number of a WAN interface. They are merely added to avoid the naming conflict, the exact 
 value of the index does not signify anything in particular.
 
+## Manual method
+
+We also offer a more explicit manual option, for those who don't like the automatic (and quite meaningless) indexes described above. 
+We introduce a new parameter `ul_name` that can be configured for an interface in the profile. It represents the name of the local transport to which the interface in question is connected. 
+
+Whenever the value of `ul_name` is set, all the tunnels terminated on this interface will use the following naming convention:
+
+```
+<ul_name>-H<hub_index>_<ol_type>
+```
+
+As you can see, the tunnel name now includes the "local side". And here is how you would define the "Full-Mesh" profile:
+
+```j2
+# Device Profiles #}
+{% set profiles = {
+
+    'FullMesh': {
+      'interfaces': [
+        {
+          'name': 'port1',
+          'role': 'wan',
+          'ul_name': 'ISP1',
+          'ol_type': 'ISP1',
+          'ip': 'dhcp',
+          'dia': true
+        },
+        {
+          'name': 'port2',
+          'role': 'wan',
+          'ul_name': 'ISP2',
+          'ol_type': 'ISP2',
+          'ip': 'dhcp',
+          'dia': true
+        },
+        {
+          'name': 'port1',
+          'role': 'wan',
+          'ul_name': 'ISP1',
+          'ol_type': 'ISP2'
+        },        
+        {
+          'name': 'port2',
+          'role': 'wan',
+          'ul_name': 'ISP2',
+          'ol_type': 'ISP1'
+        },
+        {
+          'name': 'port5',
+          'role': 'lan',
+          'ip': lan_ip
+        }
+      ]
+    }        
+
+  }
+%}
+```
+
+**RESULT:** The overlay tunnels will be called ISP1-H1_ISP1, ISP2-H1_ISP2, ISP1-H1_ISP2 and ISP2-H1_ISP1.
+
+Although this method uses more characters, it is also more human-readible. Looking at the tunnel name, you can clearly see from what local link and to what remote link it builds the tunnel. 
