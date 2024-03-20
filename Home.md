@@ -1,6 +1,5 @@
-# Jinja Orchestrator for Fortinet SD-WAN/ADVPN
-
 In this Wiki we document currently supported options and features. 
+Use the navigation pane at the right or click on the individual features to get more details.
  
 # Supported Features
 
@@ -40,12 +39,12 @@ In this Wiki we document currently supported options and features.
 ## Overlay topology options:
 
 - [Single-regional and multi-regional](03-Overlay-Customization#multi-regional-support)
-- ADVPN within and between regions
-- Hub-to-Hub tunnels within and between regions
-- Spoke-to-Hub connectivity options: One-to-One, Many-to-One and Full-Mesh
-- IPSEC authentication: certificate-based and PSK 
-- Redundant IPSEC tunnels ("monitor" feature)
-- Overlay stickiness (legacy)
+- [ADVPN within and between regions](03-Overlay-Customization#advpn)
+- Hub-to-Hub tunnels [within](03-Overlay-Customization#hub-to-hub-tunnels-within-the-region) and [between](03-Overlay-Customization#multi-regional-support) regions
+- [Spoke-to-Hub connectivity options: One-to-One, Many-to-One and Full-Mesh](05-Advanced-Hub-connection-options:-Many-to-One-and-Full-Mesh)
+- [IPSEC authentication: certificate-based and PSK](03-Overlay-Customization#ipsec-authentication) 
+- [Redundant IPSEC tunnels ("monitor" feature)](03-Overlay-Customization#redundant-ipsec-tunnels-monitor-feature)
+- [Overlay stickiness (legacy)](03-Overlay-Customization#overlay-stickiness)
 
 ## Other features:
 
