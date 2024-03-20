@@ -1,0 +1,218 @@
+# Design Flavor
+
+## Dynamic BGP on Loopback (unified)
+
+> Jinja Orchestrator versions: 7.4
+
+### Basic Settings
+
+The following two optional variables can be used to tweak this design flavor:
+
+| Variable      | Scope                      | Description                | Values       | Default | stateful |
+|---------------|----------------------------|----------------------------|--------------|---------|----------|
+| `advpn2`      | project or profile.options | Config ready for ADVPN 2.0 | true / false | true    | yes      |
+| `dynamic_bgp` | project or proflie.options | Dynamic BGP (RR-less)      | true / false | false   | yes      |
+
+They can be configured as global variables, for example:
+
+```j2
+{% set advpn2 = true %}
+{% set dynamic_bgp = true %}
+```
+
+The global values can be overriden on per-profile basis, for example:
+
+```j2
+{% set profiles = {
+    'LegacySpoke': {
+      'options': {
+        'advpn2': false,
+        'dynamic_bgp': false
+      },
+      'interfaces': [
+        # ...
+      ]
+    }
+  }
+%}
+```
+
+When used for offline rendering, `advpn2 = true` generates the complete ADVPN 2.0 configuration (most of which is under SD-WAN section).  
+When used for FortiManager-based deployment, the SD-WAN configuration is handled by the FortiManager. But even in this case it is advised to configure `advpn2 = true`, in order to configure the best-practice foundation for ADVPN 2.0.
+
+### Mixed Deployment
+
+Mixed RR-based/RR-less deployment is supported. In addition to configuring per-profile settings for the Spokes (with `dynamic_bgp` set to either false or true for different profiles), it is required to configure custom BGP peering on the Hubs. This is done in the Hubs definition, for example:
+
+```j2
+{% set hubs = {
+
+    'site1-H1': {
+      'peering': {
+        'EDGE_RR': { 
+          'dynamic_bgp': false,
+          'lo_summary': '10.200.1.128/25'
+        },
+        'EDGE': {
+          'dynamic_bgp': true,
+          'lo_summary': lo_summary
+        }
+      },
+      'overlays': {
+         # ...
+      },
+      # ...
+    }
+  }
+%}
+```
+
+Each peering must contain the `dynamic_bgp` value ("true" for RR-less, "false" for RR-based), as well as the respective loopback range for the Spokes. 
+
+
+# Topology Options
+
+## Multi-regional Support
+
+> Jinja Orchestrator versions: 7.2+
+
+Hub-to-Hub tunnels between regions are automatically generated when more than one region is defined. Hub-to-Hub EBGP peering is generated as well. By default, the Hub-to-Hub tunnels are built over all available overlays, if they are matching on both Hubs. 
+
+> Jinja Orchestrator versions: 7.4
+
+| Variable         | Scope                     | Description                    | Values       | Default | stateful      |
+| ---------------- | ------------------------- | ------------------------------ | ------------ | ------- | ------------- |
+| `hub2hub`        | hubs.overlays             | Generate Hub-to-Hub tunnel     | true / false | true    |  no           |
+
+Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = false` parameter, for example:
+
+```j2
+{% set hubs = {
+    'site1-H1': {
+      'overlays': {
+        'INET': {
+          'wan_ip': west_h1_isp1,
+          'network_id': '11',
+          'hub2hub': false
+        },
+        'MPLS': {
+          'wan_ip': west_h1_mpls,
+          'network_id': '13'
+        }
+      }
+      # ...
+    }
+    # ...
+  }
+%}
+```
+
+## ADVPN
+
+> Jinja Orchestrator versions: 7.2+
+
+| Variable         | Scope   | Description           | Values       | Default     | stateful |
+|------------------|---------|-----------------------|--------------|-------------|----------|
+| `intrareg_advpn` | project | ADVPN within regions  | true / false | true        | yes      |
+| `multireg_advpn` | project | ADVPN between regions | true / false | true (7.4+) | yes      |
+
+
+## Hub-to-Hub tunnels within the region
+
+> Jinja Orchestrator versions: 7.2+
+
+| Variable           | Scope   | Description                       | Values       | Default | stateful |
+|--------------------|---------|-----------------------------------|--------------|---------|----------|
+| `intrareg_hub2hub` | project | Hub-to-hub tunnels within regions | true / false | false   | no       |
+
+
+# Other Settings
+
+## IPSEC Authentication
+
+> Jinja Orchestrator versions: 7.2+
+
+| Variable             | Scope   | Description                                       | Values       | Default | stateful |
+|----------------------|---------|---------------------------------------------------|--------------|---------|----------|
+| `cert_auth`          | project | Enable cert-based authentication (otherwise: PSK) | true / false | true    | yes      |
+| `edge_cert_template` | project | Certificate Template name for Spokes              | <str>        | Edge    | yes      |
+| `hub_cert_template`  | project | Certificate Template name for Hubs                | <str>        | Hub     | yes      |
+| `psk`                | project | pre-shared key (PSK), when cert_auth = false      | <str>        | S3cr3t! | yes      |
+
+When certificate-based authentication is enabled, the Certificate Template name is used as the certicicate name in the IPSEC
+configuration.
+
+## Redundant IPSEC tunnels ("monitor" feature)
+
+> Jinja Orchestrator versions: 7.2+
+
+| Variable       | Scope              | Description         | Values       | Default | stateful |
+|----------------|--------------------|---------------------|--------------|---------|----------|
+| `backup_group` | profile.interfaces | Backup Group ID     | <int>        | -       | yes      |
+| `backup`       | profile.interfaces | Interface is backup | true / false | false   | yes      |
+
+We introduce a new abstract concept: **a backup group**. 
+
+The most general definition is as follows. A backup group contains several WAN interfaces, some of which are designated as "backup". Those designated as "backup" are backing up the rest of the group members. In practice, it means that the overlay tunnels over them will be up only when the rest of the group members (non-backup ones) are down. However, as we explain below, there are certain limitations to this general definition, imposed by the FOS capabilities.
+
+The concept is implemented using the IPSEC "monitor" feature available in FOS, also known as "redundant VPN" (see [here](https://docs.fortinet.com/document/fortigate/7.2.6/administration-guide/432685/manual-redundant-vpn-configuration)). 
+
+In FOS 7.2, a backup tunnel can monitor only a single "main" tunnel. Therefore, the backup group must currently include only one non-backup interface and one or more backup interfaces. The tunnels over each backup interface will monitor the tunnel over the non-backup interface within the same backup group. Note that in the future FOS releases we will be able to lift this limitation. 
+
+Let's consider the most common example:
+
+```j2
+{% set profiles = {
+    'INET_LTE': {
+      'interfaces': [
+        {
+          'name': 'wan1',
+          'role': 'wan',
+          'ol_type': 'INET',
+          'ip': 'dhcp',
+          'backup_group': 1,
+          'dia': true
+        },
+        {
+          'name': 'wan2',
+          'role': 'wan',
+          'ol_type': 'LTE',
+          'ip': 'dhcp',
+          'backup_group': 1,
+          'backup': true,
+          'dia': true
+        },
+        {
+          'name': 'internal5',
+          'role': 'lan',
+          'ip': lan_ip
+        }
+      ]
+    } 
+  }
+%}
+```
+
+There are two optional parameters added to the device profiles on per-interface level:
+
+- `backup_group` defines the ID of the backup group
+- `backup` (true/false) defines whether an interface is designated as backup or not
+
+In the above example, "wan1" and "wan2" belong to the same backup group, in which "wan2" is designated as backup.
+
+Let's assume that we have a Dual-Hub region, so that this example profile is expected to generate four overlay tunnels: H1_INET, H1_LTE, H2_INET and H2_LTE. The configuration above will result in the following redundant VPN configuration:
+
+- H1_LTE tunnel will monitor H1_INET
+- H2_LTE tunnel will monitor H2_INET
+
+As can be seen, the IPSEC "monitor" feature is applied on per-Hub basis, within the configured backup group.
+
+## Overlay Stickiness
+
+> Jinja Orchestrator versions: 7.2+
+
+| Variable             | Scope   | Description                                  | Values       | Default      | stateful |
+|----------------------|---------|----------------------------------------------|--------------|--------------|----------|
+| `overlay_stickiness` | project | Enable overlay stickiness (legacy in 7.4+)   | true / false | false (7.4+) | yes      |
+
+
