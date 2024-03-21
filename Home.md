@@ -26,7 +26,7 @@ Use the navigation pane at the right or click on the individual features in the 
 
 ## Supported overlay network designs
 
-- Dynamic BGP on Loopback (unified), 7.4+
+- [Dynamic BGP on Loopback (unified), 7.4+](04-Overlay-Customization#dynamic-bgp-on-loopback-unified)
   - RR-based and RR-less ADVPN support
   - ADVPN 2.0 support
   - Multi-VRF support ("Segmentation over Single Overlay"), including Internet access
