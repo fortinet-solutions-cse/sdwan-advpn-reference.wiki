@@ -32,7 +32,7 @@ about the template structure.
 ## Where to Start?
 
 We recommend starting from one of the provided Project Template examples.  
-Refer also to the [dedicate page](06-Project-Template-examples.md) on this topic. 
+Refer also to the [dedicated page](06-Project-Template-Examples) on this topic. 
 
 ## Mandatory Parameters
 
@@ -80,14 +80,14 @@ Here is the summary of the rendering process for each FortiGate device:
 
 - **Underlay.** Loop through all the interfaces defined in the device profile and configure their parameters. 
   - Interfaces without names are automatically skipped (handy when the names are set by external variables)
-  - For available options, refer to [Underlay Customization](02-Underlay-Customization.md) page.
+  - For available options, refer to [Underlay Customization](03-Underlay-Customization) page.
   
 - **Overlay.** For each WAN interface (with `role: 'wan'`) in the device profile of a Spoke, configure IPSEC tunnels towards each Hub 
   serving the device region, to the overlay specified by the `ol_type` parameter. 
   - The respective overlay must be described in the `hubs` structure. 
-  - For available options, refer to [Overlay Customization](03-Overlay-Customization.md) page.
-  - For more advanced Spoke-to-Hub IPSEC topologies, refer to the [Advanced Hub Connection Options](05-Advanced-Hub-connection-options.md) page.
+  - For available options, refer to [Overlay Customization](04-Overlay-Customization) page.
+  - For more advanced Spoke-to-Hub IPSEC topologies, refer to the [Advanced Hub Connectivity Options](06-Advanced-Hub-Connectivity-Options) page.
 
 - **Routing.** Configure BGP peering for the overlay network, in accordance with the selected routing design.
-  - For available options, refer to [Overlay Customization](03-Overlay-Customization.md) page.
+  - For available options, refer to [Overlay Customization](04-Overlay-Customization) page.
 

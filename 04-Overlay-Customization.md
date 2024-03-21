@@ -140,7 +140,7 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 | `multireg_advpn` | project | ADVPN between regions | true / false | true (7.4+) | yes      |
 
 
-## Hub-to-Hub tunnels within the region
+## Hub-to-Hub Tunnels within the Region
 
 > Jinja Orchestrator versions: 7.2+
 
@@ -165,7 +165,7 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 When certificate-based authentication is enabled, the Certificate Template name is used as the certicicate name in the IPSEC
 configuration.
 
-## Redundant IPSEC tunnels ("monitor" feature)
+## Redundant IPSEC Tunnels ("monitor" feature)
 
 > Jinja Orchestrator versions: 7.2+
 

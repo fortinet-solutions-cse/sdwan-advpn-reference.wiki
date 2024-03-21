@@ -1,5 +1,5 @@
-In this Wiki we document currently supported options and features. 
-Use the navigation pane at the right or click on the individual features to get more details.
+In this Wiki we document currently supported options and features.  
+Use the navigation pane at the right or click on the individual features in the list below to get more details.
  
 # Supported Features
 
@@ -38,13 +38,13 @@ Use the navigation pane at the right or click on the individual features to get 
 
 ## Overlay topology options
 
-- [Single-regional and multi-regional](03-Overlay-Customization#multi-regional-support)
-- [ADVPN within and between regions](03-Overlay-Customization#advpn)
-- Hub-to-Hub tunnels [within](03-Overlay-Customization#hub-to-hub-tunnels-within-the-region) and [between](03-Overlay-Customization#multi-regional-support) regions
-- [Spoke-to-Hub connectivity options: One-to-One, Many-to-One and Full-Mesh](05-Advanced-Hub-connection-options#overview)
-- [IPSEC authentication: certificate-based and PSK](03-Overlay-Customization#ipsec-authentication) 
-- [Redundant IPSEC tunnels ("monitor" feature)](03-Overlay-Customization#redundant-ipsec-tunnels-monitor-feature)
-- [Overlay stickiness (legacy)](03-Overlay-Customization#overlay-stickiness)
+- [Single-regional and multi-regional](04-Overlay-Customization#multi-regional-support)
+- [ADVPN within and between regions](04-Overlay-Customization#advpn)
+- Hub-to-Hub tunnels [within](04-Overlay-Customization#hub-to-hub-tunnels-within-the-region) and [between](04-Overlay-Customization#multi-regional-support) regions
+- [Spoke-to-Hub connectivity options: One-to-One, Many-to-One and Full-Mesh](06-Advanced-Hub-connection-options#overview)
+- [IPSEC authentication: certificate-based and PSK](04-Overlay-Customization#ipsec-authentication) 
+- [Redundant IPSEC tunnels ("monitor" feature)](04-Overlay-Customization#redundant-ipsec-tunnels-monitor-feature)
+- [Overlay stickiness (legacy)](04-Overlay-Customization#overlay-stickiness)
 
 ## Other features
 
