@@ -72,6 +72,29 @@ Each peering must contain the `dynamic_bgp` value ("true" for RR-less, "false" f
 
 # Topology Options
 
+## Overlay Tunnel Naming Convention
+
+An overlay tunnel will be generated from each WAN-facing interface in the Edge (Spoke) device profile to each Hub 
+serving the device region. The target overlay (to which the tunnel will connect) is defined by the 
+`ol_type` parameter. The default naming convention for the generated tunnels on the Edge device is:
+
+```
+H<hub_index>_<ol_type>
+```
+
+Optionally, a local underlay transport name can be added. This happens automatically, if the `ul_name` 
+parameter is defined. The naming convention then becomes:
+
+```
+<ul_name>-H<hub_index>_<ol_type>
+```
+
+On the Hub side, the Dial-Up overlays are generated with the following naming convention:
+
+```
+EDGE_<ol_type>
+```
+
 ## Multi-regional Support
 
 > Jinja Orchestrator versions: 7.2+
