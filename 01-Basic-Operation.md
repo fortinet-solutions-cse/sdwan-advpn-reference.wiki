@@ -34,13 +34,46 @@ about the template structure.
 We recommend starting from one of the provided Project Template examples.  
 Refer also to the [dedicated page](06-Project-Template-Examples) on this topic. 
 
-## Mandatory Parameters
+## Project Variables
+
+The Project Template includes multiple variables, some of them having simple values (such as strings, integers or booleans) and others being 
+complex structures (dictionaries and lists). Many of these variables are optional, having default values when they are not explicitly set in 
+the Project Template. 
+
+In this documentation, we will describe the variables in their respective topics. Usually they will be listed in a table prior to the text 
+discussing their use in depth. The table will contain several additional columns that demand clarification:
+
+- **Configuration Scope.** This simply indicates where the variable is defined in the Project Template. For example, `project` means that it 
+  is a global parameter, while `profiles.interfaces` means that it is defined per interface inside a device profile. 
+
+- **Default Value.** Since most of the project variables are optional, we will always specify their default values. If there is no default value,
+  we will distinguish between two cases:
+  - If the "Default" column states `-`, it means that the variable is _optional_, but the default value is simply not required logically.
+    It may be, for example, that the variable is required only when another variable is set, otherwise it is not used. You should consult
+    the detailed textual description to find this out.
+  - If the "Default" column states `-(!)`, it means that the variable is _required_, so the user must provide a value (otherwise the rendering 
+    will fail).
+
+- **Stateful Variables.** This is a new concept introduced in Jinja Orchestrator 7.4, which means a variable whose value can be safely changed 
+  with the expectation that the Jinja Orchestrator will correctly update the configuration, not only _setting_ the new state, but also _unsetting_
+  the old one. Normally, this is not always guaranteed. For example, we cannot guarantee removing the old overlay tunnels when a Spoke changes 
+  its profile. This is caused by limited visibility that the Jinja Orchestrator has: during the device rendering, it does not have any visibility 
+  into the previous state of that device. Therefore, its ability to _reconfigure_ devices (as opposed to configuring them from scratch) is 
+  limited. 
+
+  However, if the variable is **stateful**, it means that we guarantee to not only _set_ the respective configuration, but also to _unset_ its 
+  opposite. For example, when the user enables PSK authentication for the IPSEC overlays, we automatically disable the certificate-based authentication, unsetting the relevant lines of the configuration. 
+
+  > NOTE: The "stateful" concept is introduced only starting from Jinja Orchestrator version 7.4.
+
+
+## Mandatory Variables
 
 > Jinja Orchestrator version: 7.4
 
 | Variable     | Scope   | Description                | Values             | Default | stateful |
 |--------------|---------|----------------------------|--------------------|---------|----------|
-| `lo_summary` | project | Aggregate loopback summary | e.g. '10.0.0.0/14' | -       | yes      |
+| `lo_summary` | project | Aggregate loopback summary | e.g. '10.0.0.0/14' | -(!)    | yes      |
 
 In addition to the above mandatory variables, a valid Project Template must contain:
 
@@ -72,7 +105,7 @@ Project Template):
 | region           | \<str\>     | One of the regions defined in Project template                         | 'West'         |
 | profile          | \<str\>     | One of the profiles defined in Project template                        | 'Silver'       |
 | hostname         | \<str\>     | Device hostname                                                        | 'site1-1'      |
-| loopback         | \<ip\>      | Device main loopback IP                                                | '10.200.1.1'   |
+| loopback         | \<ip\>      | Device main loopback IP (overlay)                                      | '10.200.1.1'   |
 
 ## Rendering Process
 

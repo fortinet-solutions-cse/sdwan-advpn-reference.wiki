@@ -8,10 +8,10 @@
 
 The following two optional variables can be used to tweak this design flavor:
 
-| Variable      | Scope                      | Description                | Values       | Default | stateful |
-|---------------|----------------------------|----------------------------|--------------|---------|----------|
-| `advpn2`      | project or profile.options | Config ready for ADVPN 2.0 | true / false | true    | yes      |
-| `dynamic_bgp` | project or proflie.options | Dynamic BGP (RR-less)      | true / false | false   | yes      |
+| Variable      | Scope                       | Description                | Values       | Default | stateful |
+|---------------|-----------------------------|----------------------------|--------------|---------|----------|
+| `advpn2`      | project or profiles.options | Config ready for ADVPN 2.0 | true / false | true    | yes      |
+| `dynamic_bgp` | project or profiles.options | Dynamic BGP (RR-less)      | true / false | false   | yes      |
 
 They can be configured as global variables, for example:
 
@@ -169,10 +169,10 @@ configuration.
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable       | Scope              | Description         | Values       | Default | stateful |
-|----------------|--------------------|---------------------|--------------|---------|----------|
-| `backup_group` | profile.interfaces | Backup Group ID     | <int>        | -       | yes      |
-| `backup`       | profile.interfaces | Interface is backup | true / false | false   | yes      |
+| Variable       | Scope               | Description         | Values       | Default | stateful |
+|----------------|---------------------|---------------------|--------------|---------|----------|
+| `backup_group` | profiles.interfaces | Backup Group ID     | <int>        | -       | yes      |
+| `backup`       | profiles.interfaces | Interface is backup | true / false | false   | yes      |
 
 We introduce a new abstract concept: **a backup group**. 
 
