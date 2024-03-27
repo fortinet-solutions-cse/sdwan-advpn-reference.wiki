@@ -226,7 +226,7 @@ Example:
 |-----------------|---------------------|----------------------------------------|-----------------|--------------|----------|
 | `vrf`           | profiles.interfaces | VRF ID                                 | e.g. '11'       | -            | yes      |
 | `allow_dia`     | profiles.interfaces | Allow Internet access from this CE VRF | true / false    | false        | no       |
-| `leak_npu_link` | profiles.interfaces | Name of NP inter-VRF interface         | e.g. 'npu_link' | sw vdom-link | no       |
+| `leak_npu_link` | profiles.options    | Name of NP inter-VRF interface         | e.g. 'npu_link' | sw vdom-link | no       |
 | `pe_vrf`        | project             | PE VRF for multi-VRF deployments (7.4) | \<int\>         | 1            | yes      |
 
 Optionally, any Layer3 interface can be assigned to a custom VRF:
@@ -236,7 +236,7 @@ Optionally, any Layer3 interface can be assigned to a custom VRF:
     'MyBranch': {
       'interfaces': [
         {
-          'name': 'port5',
+          'name': 'internal5',
           'role': 'lan',
           'ip': lan_ip,
           'vrf': 11
@@ -267,7 +267,7 @@ although effectively it is applied per the entire CE VRF):
     'MyBranch': {
       'interfaces': [
         {
-          'name': 'port5',
+          'name': 'internal5',
           'role': 'lan',
           'ip': lan_ip,
           'vrf': 11,
@@ -281,8 +281,30 @@ although effectively it is applied per the entire CE VRF):
 
 The Internet access is implemented by configuring an inter-VRF link from the specific CE VRF to the PE VRF (where all underlays and overlays are 
 located). By default, the inter-VRF link will be implemented using a software-based "vdom-link", which is the appropriate choice for non-ASIC 
-models (FortiGate-VM). To use a hardware-based (NPU) link instead, the interface name must be explicitly specified using the `leak_npu_link` parameter, since it may vary between the different hardware models. 
+models (FortiGate-VM). To use a hardware-based (NPU) link instead, the interface name must be explicitly specified using the `leak_npu_link` parameter in the profile options structure, since it may vary between the different hardware models:
 
+```j2
+{% set profiles = {
+    'MyBranch': {
+      'options': {
+        'leak_npu_link': 'npu_link'
+      },
+      'interfaces': [
+        {
+          'name': 'internal5',
+          'role': 'lan',
+          'ip': lan_ip,
+          'vrf': 11,
+          'allow_dia': true
+        }
+      ]
+    }     
+  }
+%}
+```
+
+> NOTE: The 'options' structure has been introduced only in the Jinja Orchestrator 7.4.  
+> In the versions up to 7.2, the 'leak_npu_link' parameter is configured under the interface, same as the 'allow_dia'.
 
 ## Inbound Access
 
