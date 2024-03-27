@@ -127,9 +127,9 @@ are available only for certain roles. The following roles are currently supporte
 
 | Variable | Scope               | Description  | Values                          | Default | stateful |
 |----------|---------------------|--------------|---------------------------------|---------|----------|
-| `ip`     | profiles.interfaces | Interface IP | e.g. '192.168.1.0/24' or `dhcp` | -       | yes      |
+| `ip`     | profiles.interfaces | Interface IP | e.g. '192.168.1.0/24' or 'dhcp' | -       | yes      |
 
-For any Layer3 interface, an interface IP address is set by an `ip` parameter. It can contain either a static IP value (most likely, an external per-device variable will be used for that) or a special value `dhcp`, enabling a DHCP client on this interface. Both options are demonstrated below:
+For any Layer3 interface, an interface IP address is set by an `ip` parameter. It can contain either a static IP value (most likely, an external per-device variable will be used for that) or a special value 'dhcp', enabling a DHCP client on this interface. Both options are demonstrated below:
 
 ```j2
 {% set profiles = {
@@ -164,11 +164,11 @@ Note that the value of the variable (`isp1_ip` and `lan_ip` in the above example
 
 | Variable         | Scope               | Description    | Values  | Default | stateful |
 |------------------|---------------------|----------------|---------|---------|----------|
-| `ip`             | profiles.interfaces | Enable PPPoE   | `pppoe` | -       | yes      |
+| `ip`             | profiles.interfaces | Enable PPPoE   | 'pppoe' | -       | yes      |
 | `pppoe_username` | profiles.interfaces | PPPoE username | \<str\> | -       | yes      |
 | `pppoe_password` | profiles.interfaces | PPPoE password | \<str\> | -       | yes      |
 
-PPPoE is supported by setting the `ip` parameter to another special value - `pppoe`. Once set, the PPPoE credentials must also be specified:
+PPPoE is supported by setting the `ip` parameter to another special value - 'pppoe'. Once set, the PPPoE credentials must also be specified:
 
 ```j2
 {% set profiles = {
@@ -365,19 +365,6 @@ We support assigning egress and ingress shaping profiles to the WAN interfaces. 
 - When `shaping_profile` and `outbandwidth` are both defined, the shaping profile will be applied as _egress_ shaping profile.
 - When `shaping_profile` and `inbandwidth` are both defined, the shaping profile will be applied as _ingress_ shaping profile.
 - When all the three values are defined, the same shaping profile will be applied both as _egress_ and as _ingress_ shaping profile.
-
-
-#### Additional parameters for WAN-facing interfaces
-
-| Parameter       | Values  | Description                                                             |    Example     |
-|:----------------|:-------:|:------------------------------------------------------------------------|:--------------:|
-| src_ip          | \<ip\>  | Source IP for all local-out traffic (incl. IPSEC) _(optional)_          |   '1.2.3.4'    |
-| outbandwidth    | \<int\> | Total egress bandwidth _(optional)_                                     |     '8000'     |
-| inbandwidth     | \<int\> | Total ingress bandwidth _(optional)_                                    |     '8000'     |
-| shaping_profile | \<str\> | Shaping profile to apply _(optional)_                                   | 'Edge_Shaping' |
-
-\* - The overlay types referenced here must correspond to those defined in the Hub dictionary [below](#hubs)
-
 
 
 # LAN Services

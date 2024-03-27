@@ -14,15 +14,17 @@ Use the navigation pane at the right or click on the individual features in the 
 
 ## Underlay options
 
-- DHCP and static IP
-- VLAN tagging
-- PPPoE support
-- Bridging (built-in hardware switches, incl. virtual-switch-vlan support)
+- [DHCP and static IP](03-Underlay-Customization#ip-address)
+- [VLAN tagging](03-Underlay-Customization#vlans)
+- [PPPoE support](03-Underlay-Customization#pppoe) (7.4+)
+- [Bridging](03-Underlay-Customization#bridging) (built-in hardware switches, incl. virtual-switch-vlan support)
 - FEX support
 - FortiLink (SD-Branch) support
-- DHCP Server for LAN clients
-- DHCP Relay for LAN clients
-- Underlay Loopback (dedicated source IP for all local-out traffic, e.g. routable public IP or provider-independent IP)
+- [DHCP Server](03-Underlay-Customization#dhcp-server) for LAN clients
+- [DHCP Relay](03-Underlay-Customization#dhcp-relay) for LAN clients
+- [Underlay Loopback](03-Underlay-Customization#underlay-loopbacks) (dedicated source IP for all local-out traffic, e.g. routable public IP or provider-independent IP)
+- [QoS: ingress/egress shaping profile](03-Underlay-Customization#qos)
+
 
 ## Supported overlay network designs
 
@@ -43,11 +45,10 @@ Use the navigation pane at the right or click on the individual features in the 
 - Hub-to-Hub tunnels [within](04-Overlay-Customization#hub-to-hub-tunnels-within-the-region) and [between](04-Overlay-Customization#multi-regional-support) regions
 - [Spoke-to-Hub connectivity options: One-to-One, Many-to-One and Full-Mesh](06-Advanced-Hub-connection-options#overview)
 - [IPSEC authentication: certificate-based and PSK](04-Overlay-Customization#ipsec-authentication) 
-- [Redundant IPSEC tunnels ("monitor" feature)](04-Overlay-Customization#redundant-ipsec-tunnels-monitor-feature)
-- [Overlay stickiness (legacy)](04-Overlay-Customization#overlay-stickiness)
+- [Redundant IPSEC tunnels](04-Overlay-Customization#redundant-ipsec-tunnels-monitor-feature) ("monitor" feature)
+- [Overlay stickiness](04-Overlay-Customization#overlay-stickiness) (legacy)
 
 ## Other features
 
 - [Automatic System Zone creation for FW policies](05-Other-Features#automatic-system-zone-creation)
-- QoS: ingress/egress shaping profile 
-- CRL support on Hubs
+- CRL support on Hubs (7.4+)
