@@ -531,6 +531,77 @@ Note that, just like with the interfaces, also the bridges for which the name is
 variable (which is either set or not set on per-device basis), the profile can be kept generic. 
 
 
+# SD-Branch Support
+
+## Managed FortiSwitch (Fortilink)
+
+One or more interfaces can be configured as members of the Fortilink bundle. Typically, those will be the interfaces to which a FortiSwitch device 
+is connected, in order to operate in the Managed mode. 
+
+Note that FortiSwitch ports and VLANs must be configured externally (for example, using FortiManager tools).
+But the respective Layer3 interfaces can be configured in the device profile, as usual (normally, those will be the VLAN interfaces). 
+
+Below is the full example, in which a FortiSwitch is physically connected to the "port8" of the FortiGate and there is a VLAN 10 configured on it:
+
+```j2
+{% set profiles = {
+    'MyBranch': {
+      'interfaces': [
+        {
+          'name': 'port8',
+          'role': 'sd_branch'
+        },
+        {
+          'name': 'vl_users',
+          'role': 'lan',
+          'ip': users_ip,
+          'vlanid': 10,
+          'parent': 'fortilink'
+        }
+      ]
+    }     
+
+  }
+%}
+```
+
+Note that the `parent` of the VLAN interface is set to 'fortilink' (and not to 'port8'!).
+We ensure that 'port8' is a member of the preconfigured Fortilink interface, thanks to its `role` set to 'sd_branch'.
+
+## Managed FortiExtender (FEX)
+
+> Jinja Orchestrator versions: 7.2+
+
+| Variable | Scope               | Description           | Values       | Default | stateful |
+|----------|---------------------|-----------------------|--------------|---------|----------|
+| `fex`    | profiles.interfaces | Logical FEX interface | true / false | false   | no       |
+
+We support configuring FortiExtender in the WAN Extension mode (CAPWAP). This is also known as "Managed FEX".
+
+The logical FEX interface must be configured in the device profile as any other WAN interface, but in addition the `fex` parameter must be set
+and the `parent` value must point to the physical interface to which the FEX is connected. For example:
+
+```j2
+{% set profiles = {
+    'MyBranch': {
+      'interfaces': [
+        {
+          'name': 'THE_FEX',
+          'role': 'wan',
+          'ip': 'dhcp',
+          'fex': true,
+          'parent': 'wan2'
+        }
+      ]
+    }     
+
+  }
+%}
+```
+
+There is no need listing the parent interface separately in the profile ('wan2' in the above example).
+It will be automatically configured to accept FEX connection.
+
 # Other Settings
 
 ## HA
