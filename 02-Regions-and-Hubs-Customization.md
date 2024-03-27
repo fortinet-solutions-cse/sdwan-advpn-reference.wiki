@@ -2,12 +2,12 @@
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable      | Scope   | Description                     | Values               | Default | stateful |
-|---------------|---------|---------------------------------|----------------------|---------|----------|
-| `as`          | regions | AS number of the region         | e.g. '65001'         | -(!)    | yes      |
-| `lan_summary` | regions | Regional LAN summary            | e.g. '10.0.0.0/16'   | -       | yes      |
-| `lo_summary`  | regions | Regional loopback summary       | e.g. '10.200.1.0/24' | -       | yes      |
-| `pe_vrf`      | regions | PE VRF for multi-VRF deployment | \<int\>              | 1       | yes      |
+| Variable      | Scope   | Description                                 | Values               | Default | stateful |
+|---------------|---------|---------------------------------------------|----------------------|---------|----------|
+| `as`          | regions | AS number of the region                     | e.g. '65001'         | -(!)    | yes      |
+| `lan_summary` | regions | Regional LAN summary                        | e.g. '10.0.0.0/16'   | -       | yes      |
+| `lo_summary`  | regions | Regional loopback summary                   | e.g. '10.200.1.0/24' | -       | yes      |
+| `pe_vrf`      | regions | PE VRF for multi-VRF deployment (up to 7.2) | \<int\>              | 1       | yes      |
 
 | Variable      | Scope        | Description                       | Values               | Default | stateful |
 |---------------|--------------|-----------------------------------|----------------------|---------|----------|
@@ -80,7 +80,7 @@ both multi-regional and multi-VRF, the regional loopback summary must be specifi
 | `network_id` | hubs.overlays | IKEv2 Network ID for the IPSEC tunnel             | e.g. '21'         | -(!)    | yes      |
 | `hub2hub`    | hubs.overlays | Allow Hub-to-Hub tunnels over this overlay (7.4+) | true / false      | true    | no       |
 
-The `hubs` dictionary describes all the Hubs serving the project:
+The `hubs` structure describes all the Hubs serving the project:
 
 ```j2
 {% set hubs = {
