@@ -52,46 +52,6 @@ next
 - For a region with a 4-byte ASN > 65536, the SLA_OK community will use the new parameter. Its default value is "65000", so that the SLA_OK 
   community will, by default, have a value of "65000:99" for such regions.
 
-
-# Segmentation over Single Overlay (Multi-VRF, unified)
-
-> Jinja Orchestrator versions: 7.4
-
-| Variable           | Scope   | Description                                | Values                 | Default         | stateful |
-|--------------------|---------|--------------------------------------------|------------------------|-----------------|----------|
-| `pe_vrf`           | project | PE VRF for multi-VRF deployments           | \<int\>                | 1               | yes      |
-| `vrf_leak_summary` | project | Internal subnet to use for inter-VRF links | e.g. '10.200.255.0/24' | 10.200.255.0/24 | yes      |
-| `vrf_rt_as`        | project | Base ASN to use for RD/RT values           | e.g. '65000'           | 65000           | yes      |
-
-With the introduction of the unified design flavor in the Jinja Orchestrator 7.4, the same design flavor is used for single-VRF is multi-VRF 
-deployments. Most of the necessary distinctions have been already mentioned on the previous pages. Here we summarize them for convenience.
-The table above also lists all the relevant optional variables that were not mentioned previously.
-
-In order to prepare multi-VRF deployment, the following elements must be configured in the Project Template:
-
-- One or more VRFs must be defined in the region(s), as explained on [this](02-Regions-and-Hubs-Customization#regions) page.
-  The VRFs listed under the region will be used to generate MP-BGP configuration for all devices.
-
-  - The values of MP-BGP RD/RT are using ASN 65000 by default. This can be controlled by an optional global variable listed above.
-
-- PE VRF is set to 1 by default. This can be controlled by an optional global variable listed above. 
-
-- CE VRFs must be assigned to the LAN interfaces in the device profiles, using the `vrf` parameter. Any interface without an explicit VRF 
-  value will be assigned to the PE VRF.
-
-- CE VRFs for which Internet access is required must be configured with `allow_dia` parameter (in reality, the configuration is per interface, 
-  although the effect is for the entire CE VRF).
-
-  - There is a default internal subnet which is used by default for all inter-VRF links. It can be overriden by an optional global variable listed above.
-
-If a region does not contain any VRFs, it is considered to be a single-VRF deployment. As a result, multi-VRF encapsulation is not enabled on the 
-IPSEC tunnels, MP-BGP configuration is not generated, inter-VRF links are not created and all the interfaces without an explicit VRF value are 
-assigned to VRF=0.
-
-Note that reconfiguration between single-VRF and multi-VRF deployment cannot be fully supported at the moment, if Internet access is provided to 
-CE VRFs. This is because the Jinja Orchestrator currently cannot delete the inter-VRF links (note that the `allow_dia` parameter is not stateful, 
-as shown on [this](03-Underlay-Customization#vrfs) page).
-
 # Stateful Enforcement
 
 > Jinja Orchestrator versions: 7.4
