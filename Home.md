@@ -18,8 +18,8 @@ Use the navigation pane at the right or click on the individual features in the 
 - [VLAN tagging](03-Underlay-Customization#vlans)
 - [PPPoE support](03-Underlay-Customization#pppoe) (7.4+)
 - [Bridging](03-Underlay-Customization#bridging) (built-in hardware switches, incl. virtual-switch-vlan support)
-- FEX support
-- FortiLink (SD-Branch) support
+- [FEX support](03-Underlay-Customization#managed-fortiextender-fex)
+- [FortiLink (SD-Branch) support](03-Underlay-Customization#managed-fortiswitch-fortilink)
 - [DHCP Server](03-Underlay-Customization#dhcp-server) for LAN clients
 - [DHCP Relay](03-Underlay-Customization#dhcp-relay) for LAN clients
 - [Underlay Loopback](03-Underlay-Customization#underlay-loopbacks) (dedicated source IP for all local-out traffic, e.g. routable public IP or provider-independent IP)
