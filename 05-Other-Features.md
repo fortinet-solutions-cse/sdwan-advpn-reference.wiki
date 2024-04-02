@@ -20,6 +20,26 @@ there is a default name that can be changed.
 | `pevrf_leak_zone` | project | Name of the zone for VRF links (PE side) | <str>  | pevrf_leak_zone | yes      |
 
 
+# CRL support
+
+> Jinja Orchestrator versions: 7.4
+
+| Variable        | Scope   | Description                              | Values       | Default | stateful |
+|-----------------|---------|------------------------------------------|--------------|---------|----------|
+| `hub_crl_check` | project | Enable CRL validation on Hubs            | true / false | false   | yes^*^   |
+| `crl_scep_url`  | project | Name of the zone for Hub-to-Hub tunnels  | <str>        | -       | yes      |
+| `crl_http_url`  | project | Name of the zone for VRF links (CE side) | <str>        | -       | yes      |
+
+   \* - stateful only in `force_cleanup` mode
+
+CRL validation can be configured (supported only on Hubs), using either SCEP or HTTP. For example:
+
+```j2
+{% set hub_crl_check = true %}
+{% set crl_scep_url = 'http://10.1.0.20/app/cert/scep/' %}
+```
+
+
 # 4-byte ASN Support
 
 > Jinja Orchestrator versions: 7.2+
@@ -52,16 +72,17 @@ next
 - For a region with a 4-byte ASN > 65536, the SLA_OK community will use the new parameter. Its default value is "65000", so that the SLA_OK 
   community will, by default, have a value of "65000:99" for such regions.
 
+
 # Stateful Enforcement
 
 > Jinja Orchestrator versions: 7.4
 
-| Variable          | Scope                       | Description                                         | Values       | Default | stateful |
-|-------------------|-----------------------------|-----------------------------------------------------|--------------|---------|----------|
-| `strict_peering`  | project or profiles.options | Allow purging BGP neighbors and neighbor-groups     | true / false | true    | yes      |
-| `strict_pbr`      | project or profiles.options | Allow purging policy routes (PBR)                   | true / false | true    | yes      |
-| `strict_firewall` | project or profiles.options | Allow purging Firewall Policies (offline rendering) | true / false | true    | yes      |
-| `force_cleanup`   | project or profiles.options | Allow deleting static routes and BGP networks       | true / false | false   | yes      |
+| Variable          | Scope                       | Description                                         | Values       | Default |
+|-------------------|-----------------------------|-----------------------------------------------------|--------------|---------|
+| `strict_peering`  | project or profiles.options | Allow purging BGP neighbors and neighbor-groups     | true / false | true    |
+| `strict_pbr`      | project or profiles.options | Allow purging policy routes (PBR)                   | true / false | true    |
+| `strict_firewall` | project or profiles.options | Allow purging Firewall Policies (offline rendering) | true / false | true    |
+| `force_cleanup`   | project or profiles.options | Allow deleting static routes, BGP networks and more | true / false | false   |
 
 With the introduction of the "stateful variable" concept, the Jinja Orchestrator attempts to _reconfigure_ devices, bringing them to the new 
 state. This means not only _adding_ the configuration, but also trying to _cleanup_ the configuration which is no longer needed or even unwanted.
@@ -89,3 +110,7 @@ For example:
   }
 %}
 ```
+
+The `force_cleanup` option is different from the rest, because it attempts to explicitly delete table entries that could be previously created by 
+the Jinja Orchestrator (such as specific static routes etc.). This is safe, as long as you do not reuse names and indexes listed on [this](08-Reserved-Indexes-and-Names) page. However, in FortiManager-based deployment, this can result in install failures, when the entries in question
+are not found in the device configuration. That is why we have to keep this mode disabled by default. 

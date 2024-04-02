@@ -51,4 +51,4 @@ Use the navigation pane at the right or click on the individual features in the 
 ## Other features
 
 - [Automatic System Zone creation for FW policies](05-Other-Features#automatic-system-zone-creation)
-- CRL support on Hubs (7.4+)
+- [CRL support](05-Other-Features#crl-support) on Hubs (7.4+)

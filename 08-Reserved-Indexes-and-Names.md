@@ -104,3 +104,7 @@ IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
    - HUB2HUB_OUT
    - HUB_IN
    - LOCAL_HUB2HUB_OUT
+  
+## Other Objects
+
+- CRL profile (`config vpn certificate crl`): `TheCA`
