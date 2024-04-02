@@ -26,7 +26,7 @@ there is a default name that can be changed.
 
 | Variable        | Scope   | Description                              | Values       | Default | stateful |
 |-----------------|---------|------------------------------------------|--------------|---------|----------|
-| `hub_crl_check` | project | Enable CRL validation on Hubs            | true / false | false   | yes^*^   |
+| `hub_crl_check` | project | Enable CRL validation on Hubs            | true / false | false   | yes*     |
 | `crl_scep_url`  | project | Name of the zone for Hub-to-Hub tunnels  | <str>        | -       | yes      |
 | `crl_http_url`  | project | Name of the zone for VRF links (CE side) | <str>        | -       | yes      |
 
