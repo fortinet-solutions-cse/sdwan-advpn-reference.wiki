@@ -20,7 +20,7 @@ there is a default name that can be changed.
 | `pevrf_leak_zone` | project | Name of the zone for VRF links (PE side) | <str>  | pevrf_leak_zone | yes      |
 
 
-# CRL support
+# CRL Support
 
 > Jinja Orchestrator versions: 7.4
 
