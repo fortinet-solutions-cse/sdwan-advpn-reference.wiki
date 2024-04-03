@@ -225,7 +225,7 @@ Example:
 | Variable        | Scope               | Description                            | Values          | Default      | stateful |
 |-----------------|---------------------|----------------------------------------|-----------------|--------------|----------|
 | `vrf`           | profiles.interfaces | VRF ID                                 | e.g. '11'       | -            | yes      |
-| `allow_dia`     | profiles.interfaces | Allow Internet access from this CE VRF | true / false    | false        | no       |
+| `allow_dia`     | profiles.interfaces | Allow Internet access from this CE VRF | true / false    | false        | yes      |
 | `leak_npu_link` | profiles.options    | Name of NP inter-VRF interface         | e.g. 'npu_link' | sw vdom-link | no       |
 | `pe_vrf`        | project             | PE VRF for multi-VRF deployments (7.4) | \<int\>         | 1            | yes      |
 
@@ -306,6 +306,15 @@ models (FortiGate-VM). To use a hardware-based (NPU) link instead, the interface
 > NOTE: The 'options' structure has been introduced only in the Jinja Orchestrator 7.4.  
 > In the versions up to 7.2, the 'leak_npu_link' parameter is configured under the interface, same as the 'allow_dia'.
 
+Note that the `allow_dia` variable is **stateful**. It means that changing it to "false" (or removing it) will cause deletion of the 
+previously configured inter-VRF links and of the generated static default routes. 
+
+> In FortiManager-based deployment, this functionality relies on the access to the device database (provided by FMG 7.4+), allowing the 
+> Jinja Orchestrator to get the current list of device interfaces and thus to figure out the existing inter-VRF links.  
+> During offline rendering (without the FortiManager), this method is not available. As a result, stateful enforcement is somewhat limited.
+> It is based on the list of VRFs configured under the region. It requires the `force_cleanup` mode to be enabled (unlike the FortiManager-based 
+> method which does not require extra configuration).
+
 ## Inbound Access
 
 > Jinja Orchestrator versions: 7.2+
@@ -341,7 +350,7 @@ Example:
 
 | Variable | Scope               | Description                                       | Values         | Default | stateful |
 |----------|---------------------|---------------------------------------------------|----------------|---------|----------|
-| `src_ip` | profiles.interfaces | Source IP for all local-out traffic (incl. IPSEC) | e.g. '1.2.3.4' | -       | yes      |
+| `src_ip` | profiles.interfaces | Source IP for all local-out traffic (incl. IPSEC) | e.g. '1.2.3.4' | -       | no       |
 
 Example: 
 

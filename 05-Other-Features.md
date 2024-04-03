@@ -30,7 +30,7 @@ there is a default name that can be changed.
 | `crl_scep_url`  | project | Name of the zone for Hub-to-Hub tunnels  | <str>        | -       | yes      |
 | `crl_http_url`  | project | Name of the zone for VRF links (CE side) | <str>        | -       | yes      |
 
-   \* - stateful only in `force_cleanup` mode
+   \* - stateful only in `force_cleanup` mode (deleting the CRL config entry)
 
 CRL validation can be configured (supported only on Hubs), using either SCEP or HTTP. For example:
 

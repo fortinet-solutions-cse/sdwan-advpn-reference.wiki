@@ -103,9 +103,9 @@ If a region does not contain any VRFs, it is considered to be a single-VRF deplo
 IPSEC tunnels, MP-BGP configuration is not generated, inter-VRF links are not created and all the interfaces without an explicit VRF value are 
 assigned to VRF=0.
 
-Note that reconfiguration between single-VRF and multi-VRF deployment cannot be fully supported at the moment, if Internet access is provided to 
-CE VRFs. This is because the Jinja Orchestrator currently cannot delete the inter-VRF links (note that the `allow_dia` parameter is not stateful, 
-as shown on [this](03-Underlay-Customization#vrfs) page).
+Note that reconfiguration between single-VRF and multi-VRF deployment is **supported**. The Jinja Orchestrator also takes care of deleting the 
+unused inter-VRF links, when switching from a multi-VRF to a single-VRF deployment (see also the description of the stateful `allow_dia` parameter
+on [this](03-Underlay-Customization#vrfs) page).
 
 
 # Topology Options

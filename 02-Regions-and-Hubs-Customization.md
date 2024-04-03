@@ -13,7 +13,6 @@
 |---------------|--------------|-----------------------------------|----------------------|---------|----------|
 | `id`          | regions.vrfs | VRF ID                            | e.g. '11'            | -(!)    | yes      |
 | `lan_summary` | regions.vrfs | Regional LAN summary per VRF      | e.g. '10.0.0.0/16'   | -       | yes      |
-| `lo_summary`  | regions.vrfs | Regional loopback summary per VRF | e.g. '10.200.1.0/24' | -       | yes      |
 
 The `regions` structure describes all the regions in the project:
 
@@ -62,8 +61,8 @@ In a multi-VRF deployment, one or more VRFs must be specified in the `vrfs` list
 %}
 ```
 
-In a multi-regional deployment, the regional loopback summary (`lo_summary`) must also be specified. If the deployment is 
-both multi-regional and multi-VRF, the regional loopback summary must be specified per VRF.
+In a multi-regional deployment, the regional loopback and LAN summaries (`lan_summary`, `lo_summary`)  must also be specified.
+If the deployment is both multi-regional and multi-VRF, the regional LAN summary must be specified per VRF.
 
 
 # Hubs
