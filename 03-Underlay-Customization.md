@@ -386,9 +386,9 @@ NOTE: For the correct ADVPN operation, a firewall policy is required on the Spok
 
 | Variable          | Scope               | Description                                      | Values      | Default | stateful |
 |-------------------|---------------------|--------------------------------------------------|-------------|---------|----------|
-| `shaping_profile` | profiles.interfaces | Shaping profile to apply to this WAN interface   | \<str\>     | -       | no       |
-| `outbandwidth`    | profiles.interfaces | Outbound bandwidth (kbps) for this WAN interface | e.g. '1000' | -       | no       |
-| `inbandwidth`     | profiles.interfaces | Inbound bandwidth (kbps) for this WAN interface  | e.g. '1000' | -       | no       |
+| `shaping_profile` | profiles.interfaces | Shaping profile to apply to this WAN interface   | \<str\>     | -       | yes      |
+| `outbandwidth`    | profiles.interfaces | Outbound bandwidth (kbps) for this WAN interface | e.g. '1000' | -       | yes      |
+| `inbandwidth`     | profiles.interfaces | Inbound bandwidth (kbps) for this WAN interface  | e.g. '1000' | -       | yes      |
 
 We support assigning egress and ingress shaping profiles to the WAN interfaces. The shaping profile itself must be defined externally 
 (for example, using FortiManager tools). 
@@ -446,8 +446,8 @@ from 10.0.1.4 to 10.0.1.251).
 
 | Variable             | Scope               | Description                             | Values       | Default | stateful |
 |----------------------|---------------------|-----------------------------------------|--------------|---------|----------|
-| `dhcp_relay`         | profiles.interfaces | Enable DHCP relay on this LAN interface | true / false | false   | no       |
-| `dhcp_relay_servers` | profiles.interfaces | List of DHCP relay servers              | true / false | -       | no       |
+| `dhcp_relay`         | profiles.interfaces | Enable DHCP relay on this LAN interface | true / false | false   | yes      |
+| `dhcp_relay_servers` | profiles.interfaces | List of DHCP relay servers              | true / false | -       | yes      |
 
 DHCP Relay support per interface:
 
