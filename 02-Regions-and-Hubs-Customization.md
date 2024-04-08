@@ -64,6 +64,8 @@ In a multi-VRF deployment, one or more VRFs must be specified in the `vrfs` list
 In a multi-regional deployment, the regional loopback and LAN summaries (`lan_summary`, `lo_summary`)  must also be specified.
 If the deployment is both multi-regional and multi-VRF, the regional LAN summary must be specified per VRF.
 
+For more information about advertisement of LAN and loopback summaries, see [this](04-Overlay-Customization.md#lan-and-loopback-summaries) page.
+
 
 # Hubs
 

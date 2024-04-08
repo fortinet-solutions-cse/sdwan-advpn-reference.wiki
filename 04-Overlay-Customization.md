@@ -148,6 +148,10 @@ EDGE_<ol_type>
 For more advanced Spoke-to-Hub connectivity options, please refer to [this](06-Advanced-Hub-Connectivity-Options) page.
 
 
+## LAN and Loopback Summaries
+
+TBD
+
 ## Multi-regional Support
 
 > Jinja Orchestrator versions: 7.2+
