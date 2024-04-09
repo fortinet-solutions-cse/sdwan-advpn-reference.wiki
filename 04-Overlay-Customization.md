@@ -107,6 +107,97 @@ Note that reconfiguration between single-VRF and multi-VRF deployment is **suppo
 unused inter-VRF links, when switching from a multi-VRF to a single-VRF deployment (see also the description of the stateful `allow_dia` parameter
 on [this](03-Underlay-Customization#vrfs) page).
 
+### LAN and Loopback Summaries
+
+| Variable      | Scope                              | Description      | Values               | Default | stateful |
+|---------------|------------------------------------|------------------|----------------------|---------|----------|
+| `lo_summary`  | project or regions                 | Loopback summary | e.g. '10.200.1.0/24' | -(!)    | yes      |
+| `lan_summary` | project or regions or regions.vrfs | LAN summary      | e.g. '10.0.0.0/16'   | -       | yes      |
+
+#### LAN Summaries
+
+If the LAN summary is configured, it will be advertised by the Hubs to all their Spokes, as well as to the other regions.
+The following rules apply:
+
+- Configuring the LAN summary is **optional** in a single-region deployment, but **mandatory** in a multi-regional deployment.
+  However, even in a single-region deployment it is recommended, for the reasons explained below. 
+
+- In a multi-regional deployment, the LAN summaries must be configured **per-region**, in order to advertise them properly between the Hubs.
+  For example:
+
+  ```j2
+  {% set regions = {
+      'Region1': {
+        'as': '65001',
+        'lan_summary': '10.0.0.0/16',
+        # ...
+        'hubs': [ 'site1-H1', 'site1-H2' ]
+      }
+    }
+  %}
+  ```  
+
+- In a multi-VRF deployment, the LAN summaries must be configured **per-region per-VRF**. For example:
+
+  ```j2
+  {% set regions = {
+      'Region1': {
+        'as': '65001',
+        'vrfs': [
+          {
+            'id': 11,
+            'lan_summary': '10.0.0.0/16'
+          },
+        ],
+        'hubs': [ 'site1-H1', 'site1-H2' ]
+      }
+    }
+  %}
+  ```  
+
+- In a single-region single-VRF deployment, the LAN summary can also be configured globally. For example:
+
+  ```j2
+  {% set lan_summary = '10.0.0.0/8' %}
+  ```  
+
+As mentioned above, configuring the LAN summary is optional in a single-region deployment. However, if it is not configured, the user must make 
+sure that the Spokes have a valid route to all the LAN destinations via the overlay tunnels:
+
+- In a single-VRF deployment, this can be achieved simply by adding a static default route via the entire SD-WAN zone:
+  - In the offline mode, this is automatically done by the Jinja Orchestrator
+  - In FortiManager-based deployment, this must be done externally (the Jinja Orchestrator will not create a default route)
+  
+- In a multi-VRF deployment, this default route must be added to each CE VRF, which becomes a burden. The Jinja Orchestrator does not 
+  handle this. 
+
+As a result of the above, in a multi-VRF deployment it is recommended to configure the LAN summaries, even with a single region.
+
+#### Loopback Summaries
+
+The loopback summaries are always **mandatory**. They MUST be configured on the global level, for example:
+
+```j2
+{% set lo_summary = '10.200.0.0/14' %}
+```  
+
+This global loopback summary is advertised by the Hubs to all their Spokes. 
+
+In a multi-regional deployment, there must be _also_ a regional loopback summary, in order to advertise it properly between the Hubs. 
+For example:
+
+```j2
+{% set regions = {
+    'Region1': {
+      'as': '65001',
+      'lan_summary': '10.0.0.0/16',
+      'lo_summary': '10.200.1.0/24',
+      'hubs': [ 'site1-H1', 'site1-H2' ]
+    }
+  }
+%}
+``` 
+
 
 # Topology Options
 
@@ -146,11 +237,6 @@ EDGE_<ol_type>
 ```
 
 For more advanced Spoke-to-Hub connectivity options, please refer to [this](06-Advanced-Hub-Connectivity-Options) page.
-
-
-## LAN and Loopback Summaries
-
-TBD
 
 ## Multi-regional Support
 
