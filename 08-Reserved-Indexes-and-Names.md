@@ -75,7 +75,6 @@ IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
 
 - BGP Communities:
    - SLA_OK = `{{ community_as }}:99`
-   - HUB_IN = `{{ community_as }}:95`
 
 - Tags (`set-tag`):
    - 100 = LAN tag (for Dynamic BGP)

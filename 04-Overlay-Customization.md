@@ -246,9 +246,16 @@ Hub-to-Hub tunnels between regions are automatically generated when more than on
 
 > Jinja Orchestrator versions: 7.4
 
-| Variable         | Scope                     | Description                    | Values       | Default | stateful      |
-| ---------------- | ------------------------- | ------------------------------ | ------------ | ------- | ------------- |
-| `hub2hub`        | hubs.overlays             | Generate Hub-to-Hub tunnel     | true / false | true    |  no           |
+| Variable   | Scope         | Description                         | Values       | Default | stateful |
+|------------|---------------|-------------------------------------|--------------|---------|----------|
+| `multireg` | project       | Enable multi-regional configuration | true / false | true    | no       |
+| `hub2hub`  | hubs.overlays | Generate Hub-to-Hub tunnel          | true / false | true    | no       |
+
+Even when multiple regions are defined in the Project Template, multi-regional configuration can be skipped, by setting `multireg = false`:
+
+```j2
+{% set multireg = false %}
+```
 
 Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = false` parameter, for example:
 
@@ -289,8 +296,10 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 
 | Variable           | Scope   | Description                       | Values       | Default | stateful |
 |--------------------|---------|-----------------------------------|--------------|---------|----------|
-| `intrareg_hub2hub` | project | Hub-to-hub tunnels within regions | true / false | false   | no       |
+| `intrareg_hub2hub` | project | Hub-to-Hub tunnels within regions | true / false | false   | no       |
 
+Hub-to-Hub tunnels within the region are optional and used only for Hub-to-Hub traffic (that is, only the LAN prefixes on the Hubs are advertised).
+When building these tunnels, the `hub2hub` parameter is also respected, allowing to skip certain overlays (see [above](04-Overlay-Customization#multi-regional-support)). 
 
 # Other Settings
 
