@@ -42,7 +42,10 @@ When used for FortiManager-based deployment, the SD-WAN configuration is handled
 
 ### Mixed Deployment
 
-Mixed RR-based/RR-less deployment is supported. In addition to configuring per-profile settings for the Spokes (with `dynamic_bgp` set to either false or true for different profiles), it is required to configure custom BGP peering on the Hubs. This is done in the Hubs definition, for example:
+By default, BGP peering configuration on Hubs will be generated either for RR-based or for RR-less design, depending on the
+global `dynamic_bgp` variable described above.
+
+However, mixed RR-based/RR-less deployment is also supported. In addition to configuring per-profile settings for the Spokes (with `dynamic_bgp` set to either false or true for different profiles), it is required to configure custom BGP peering on the Hubs. This is done in the Hubs definition, for example:
 
 ```j2
 {% set hubs = {
