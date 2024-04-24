@@ -67,6 +67,20 @@ config router bgp
 end
 ```
 
+## BGP Aggregates
+
+Entries above 110:
+
+```j2
+config router bgp
+   config aggregate-address
+      edit {{ 110 + loop.index }}
+      # LAN summary
+      next
+   end
+end
+```
+
 ## VLANs
 
 IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
