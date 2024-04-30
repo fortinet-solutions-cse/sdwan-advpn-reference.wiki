@@ -73,6 +73,23 @@ next
   community will, by default, have a value of "65000:99" for such regions.
 
 
+# Offline Rendering Options
+
+> Jinja Orchestrator versions: 7.4
+
+| Variable          | Scope               | Description                                                | Values             | Default | stateful |
+|-------------------|---------------------|------------------------------------------------------------|--------------------|---------|----------|
+| `dia`             | profiles.interfaces | WAN interface used for Direct Internet Access              | true / false       | false   | no       |
+| `transport_group` | profiles.interfaces | ADVPN 2.0 Transport Group                                  | \<int\>            | 0       | yes      |
+| `sdwan_mode`      | profiles.options    | SD-WAN rule mode for Corporate traffic                     | 'sla' / 'priority' | 'sla'   | yes      |
+| `hub_strict_syn`  | project             | Enable strict SYN check for Spoke-to-Spoke traffic on Hubs | true / false       | false   | yes      |
+
+During offline rendering (without the FortiManager), the Jinja Orchestrator also renders the firewall policies and the SD-WAN configuration.
+Several optional parameters are available to control this behavior, as summarized in the table above. 
+
+These parameters are currently ignored, when using the Jinja Orchestrator for the FortiManager-based deployment. 
+
+
 # Stateful Enforcement
 
 > Jinja Orchestrator versions: 7.4
