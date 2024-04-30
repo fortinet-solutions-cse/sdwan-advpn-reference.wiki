@@ -113,4 +113,52 @@ For example:
 
 The `force_cleanup` option is different from the rest, because it attempts to explicitly delete table entries that could be previously created by 
 the Jinja Orchestrator (such as specific static routes etc.). This is safe, as long as you do not reuse names and indexes listed on [this](08-Reserved-Indexes-and-Names) page. However, in FortiManager-based deployment, this can result in install failures, when the entries in question
-are not found in the device configuration. That is why we have to keep this mode disabled by default. 
+are not found in the device configuration. That is why we have to keep this mode disabled by default. It is intended for an "ad-hoc" use: enable it
+when the cleanup is required, install the configuration and then disable it. 
+
+> When upgrading the Jinja Orchestrator to version 7.4+ from an earlier version, it is recommended to enable `force_cleanup` during the first 
+> configuration install. This will help to cleanup deprecated entries and those entries that followed older numbering conventions 
+> (such as BGP networks). After the first install, the `force_cleanup` option can be disabled.
+
+Following is a detailed specification of the elements purged by each of the above options:
+
+## strict_peering
+
+On Spokes:
+
+- Purge and reconfigure all BGP neighbors
+- Purge and reconfigure all BGP neighbor-groups and neighbor-ranges 
+- Purge and reconfigure all BGP networks
+
+On Hubs:
+
+- Purge and reconfigure all BGP neighbor-groups and neighbor-ranges 
+- Purge and reconfigure all BGP aggregate-addresses
+
+> To purge and reconfigure all BGP networks on the Hubs, it is required to enable both `strict_peering` and `force_cleanup`
+
+## strict_pbr
+
+On Hubs:
+
+- Purge and reconfigure all policy routes
+
+## strict_firewall
+
+On Spokes and Hubs:
+
+- Purge and reconfigure all firewall policies (only in offline rendering mode)
+
+## force_cleanup
+
+On Spokes:
+
+- Cleanup unused inter-VRF links based on the region's VRF list (can be used for offline rendering)
+
+On Hubs:
+
+- Purge and reconfigure all BGP networks (requires also `strict_peering`)
+- Delete unused static route entry 101 (reserved for the LAN summary blackhole)
+- Delete unused static route entry 103 (reserved for the regional loopback summary)
+- Cleanup unused inter-VRF links based on the region's VRF list (can be used for offline rendering)
+- Delete unused "TheCA" CRL entry
