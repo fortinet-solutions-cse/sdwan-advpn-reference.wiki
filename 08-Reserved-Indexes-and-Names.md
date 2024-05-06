@@ -81,6 +81,21 @@ config router bgp
 end
 ```
 
+## BGP Neighbor Ranges
+
+Entries above 100, for example:
+
+```j2
+config router bgp
+  config neighbor-range
+    edit 101
+      # lo_summary for neighbor-group "DYN_EDGE"
+    next
+  end  
+end
+```
+
+
 ## VLANs
 
 IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
@@ -105,6 +120,9 @@ IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
 - Health-Check Loopback (on Hubs): `Lo-HC`
 
 ## Routing Objects
+
+- AS_PATH lists:
+  - SDWAN_AS
 
 - Access Lists:
    - LAN_REGIONAL_SUMMARY
