@@ -24,11 +24,11 @@ there is a default name that can be changed.
 
 > Jinja Orchestrator versions: 7.4
 
-| Variable        | Scope   | Description                              | Values       | Default | stateful |
-|-----------------|---------|------------------------------------------|--------------|---------|----------|
-| `hub_crl_check` | project | Enable CRL validation on Hubs            | true / false | false   | yes*     |
-| `crl_scep_url`  | project | Name of the zone for Hub-to-Hub tunnels  | <str>        | -       | yes      |
-| `crl_http_url`  | project | Name of the zone for VRF links (CE side) | <str>        | -       | yes      |
+| Variable        | Scope   | Description                   | Values       | Default | stateful |
+|-----------------|---------|-------------------------------|--------------|---------|----------|
+| `hub_crl_check` | project | Enable CRL validation on Hubs | true / false | false   | yes*     |
+| `crl_scep_url`  | project | SCEP URL for CRL validation   | <str>        | -       | yes      |
+| `crl_http_url`  | project | HTTP URL for CRL validation   | <str>        | -       | yes      |
 
    \* - stateful only in `force_cleanup` mode (deleting the CRL config entry)
 
