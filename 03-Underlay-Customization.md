@@ -319,9 +319,9 @@ previously configured inter-VRF links and of the generated static default routes
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable | Scope               | Description                                                      | Values               | Default | stateful |
-|----------|---------------------|------------------------------------------------------------------|----------------------|---------|----------|
-| `access` | profiles.interfaces | Custom list of services to allow access (such as FGFM, SSH etc.) | e.g. 'ping fgfm ssh' | ping    | yes      |
+| Variable | Scope               | Description                                                      | Values                      | Default  | stateful |
+|----------|---------------------|------------------------------------------------------------------|-----------------------------|----------|----------|
+| `access` | profiles.interfaces | Custom list of services to allow access (such as FGFM, SSH etc.) | list, e.g. ['ping', 'fgfm'] | ['ping'] | yes      |
 
 Example:
 
@@ -333,7 +333,7 @@ Example:
           'name': 'wan1',
           'role': 'wan',
           'ip': 'dhcp',
-          'access': 'fgfm https'
+          'access': [ 'fgfm', 'https' ]
         }
       ]
     }     
