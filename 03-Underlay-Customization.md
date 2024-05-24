@@ -404,12 +404,12 @@ We support assigning egress and ingress shaping profiles to the WAN interfaces. 
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable                 | Scope               | Description                                               | Values       | Default | stateful |
-|--------------------------|---------------------|-----------------------------------------------------------|--------------|---------|----------|
-| `create_lan_dhcp_server` | project             | Configure DHCP servers on all LAN interfaces              | true / false | true    | no       |
-| `dhcp_server_startip`    | project             | Start IP for the DHCP range (index within the LAN subnet) | \<int\>      | 4       | yes      |
-| `dhcp_server_endip`      | project             | End IP for the DHCP range (index within the LAN subnet)   | \<int\>      | -5      | yes      |
-| `dhcp_server`            | profiles.interfaces | Configure DHCP server on this LAN interface               | true / false | true    | no       |
+| Variable                 | Scope                          | Description                                               | Values       | Default | stateful |
+|--------------------------|--------------------------------|-----------------------------------------------------------|--------------|---------|----------|
+| `create_lan_dhcp_server` | project                        | Configure DHCP servers on all LAN interfaces              | true / false | true    | no       |
+| `dhcp_server_startip`    | project or profiles.interfaces | Start IP for the DHCP range (index within the LAN subnet) | \<int\>      | 4       | yes      |
+| `dhcp_server_endip`      | project or profiles.interfaces | End IP for the DHCP range (index within the LAN subnet)   | \<int\>      | -5      | yes      |
+| `dhcp_server`            | profiles.interfaces            | Configure DHCP server on this LAN interface               | true / false | true    | no       |
 
 By default, we enable DHCP servers on all LAN interfaces.
 
@@ -436,9 +436,9 @@ This is controlled by the variable `create_lan_dhcp_server`, which acts as a glo
 %}
 ```
 
-Optionally, the DHCP pool can be customized, by the optional global variables described in the table. As can be seen, the default range is 
+Optionally, the DHCP pool can be customized, using the two variables  described in the table. As can be seen, the default range is 
 from the 4th IP of the LAN subnet until the 5th IP from the end of it (for a subnet like '10.0.1.0/24', this would give a range 
-from 10.0.1.4 to 10.0.1.251). 
+from 10.0.1.4 to 10.0.1.251). This default range can be overridden either globally or per-interface. 
 
 ## DHCP Relay
 
