@@ -293,6 +293,8 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 | `intrareg_advpn` | project | ADVPN within regions  | true / false | true        | yes      |
 | `multireg_advpn` | project | ADVPN between regions | true / false | true (7.4+) | yes      |
 
+> NOTE: Starting from Jinja Orchestrator version 7.4, the `multireg_advpn` option is supported only when `dynamic_bgp` is enabled. 
+
 ## Dynamic BGP Options
 
 > Jinja Orchestrator versions: 7.4
