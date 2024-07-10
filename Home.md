@@ -1,5 +1,6 @@
 In this Wiki we document currently supported options and features.  
-Use the navigation pane at the right or click on the individual features in the list below to get more details.
+It is a good idea to start reading from the [first](01-Basic-Operation) page. 
+Alternatively, use the navigation pane at the right or click on the individual features in the list below to get more details.
  
 # Supported Features
 
