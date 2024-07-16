@@ -41,6 +41,9 @@ The global values can be overriden on per-profile basis, for example:
 When used for offline rendering, `advpn2 = true` generates the complete ADVPN 2.0 configuration (most of which is under SD-WAN section).  
 When used for FortiManager-based deployment, the SD-WAN configuration is handled by the FortiManager. But even in this case it is advised to configure `advpn2 = true`, in order to configure the best-practice foundation for ADVPN 2.0.
 
+Note that when both these variables are set to `false`, the result is the "classic" BGP on Loopback configuration, similar to the one generated
+by the previous version of the Jinja Orchestrator (7.2).
+
 ### Mixed Deployment
 
 By default, BGP peering configuration on Hubs will be generated either for RR-based or for RR-less design, depending on the
