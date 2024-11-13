@@ -132,8 +132,9 @@ IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
    - H`{{loop.index}}`_TAG 
    - SLA_OK
    - LOCAL_REGION
-   - HUB2HUB_OUT
-   - HUB_IN
+   - LAN_TAG
+   - REGION_OUT
+   - LAN_OUT
    - LOCAL_HUB2HUB_OUT
   
 ## Other Objects

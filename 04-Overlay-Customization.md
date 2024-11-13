@@ -291,10 +291,11 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable         | Scope   | Description           | Values       | Default     | stateful |
-|------------------|---------|-----------------------|--------------|-------------|----------|
-| `intrareg_advpn` | project | ADVPN within regions  | true / false | true        | yes      |
-| `multireg_advpn` | project | ADVPN between regions | true / false | true (7.4+) | yes      |
+| Variable          | Scope   | Description           | Values       | Default      | stateful |
+|-------------------|---------|-----------------------|--------------|--------------|----------|
+| `intrareg_advpn`  | project | ADVPN within regions  | true / false | true         | yes      |
+| `multireg_advpn`  | project | ADVPN between regions | true / false | true (7.4+)  | yes      |
+| `spoke2hub_advpn` | project | ADVPN Spoke-to-Hub    | true / false | false (7.4+) | yes      |
 
 > NOTE: Starting from Jinja Orchestrator version 7.4, the `multireg_advpn` option is supported only when `dynamic_bgp` is enabled. 
 
@@ -305,9 +306,6 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 | Variable   | Scope   | Description                                   | Values  | Default | stateful |
 |------------|---------|-----------------------------------------------|---------|---------|----------|
 | `regex_as` | project | Regex covering ASNs for ADVPN between regions | \<str\> | -       | yes      |
-
-> NOTE: This option is temporarily out of use, pending FOS bugfix. It is expected to be activated after FOS 7.4.5 release.
-> The Wiki will be updated accordingly.
 
 This optional parameter may include a regular expression covering all the ASNs in the SD-WAN network, to allow Dynamic BGP peering 
 between the regions (over the established ADVPN shortcuts). 
