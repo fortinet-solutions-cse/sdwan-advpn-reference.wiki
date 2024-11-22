@@ -8,5 +8,5 @@
 
 **13.11.2024**
 
-   - Enhance Dynamic BGP support with remote-as-filter (7.4.5+) and allow Spoke-to-Hub shortcuts (#29)
+   - Enhance Dynamic BGP support with remote-as-filter (7.4.5+) and allow Spoke-to-Hub shortcuts ([#29](/fortinet-solutions-cse/sdwan-advpn-reference/pull/29))
 
