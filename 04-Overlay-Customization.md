@@ -126,8 +126,7 @@ on [this](03-Underlay-Customization#vrfs) page).
 If the LAN summary is configured, it will be advertised by the Hubs to all their Spokes, as well as to the other regions.
 The following rules apply:
 
-- Configuring the LAN summary is **optional** in a single-region deployment, but **mandatory** in a multi-regional deployment.
-  However, even in a single-region deployment it is recommended, for the reasons explained below. 
+- Configuring the LAN summary is **optional**, but recommended (whenever the network addressing situation permits to do so).
 
 - In a multi-regional deployment, the LAN summaries must be configured **per-region**, in order to advertise them properly between the Hubs.
   For example:
@@ -168,17 +167,36 @@ The following rules apply:
   {% set lan_summary = '10.0.0.0/8' %}
   ```  
 
-As mentioned above, configuring the LAN summary is optional in a single-region deployment. However, if it is not configured, the user must make 
-sure that the Spokes have a valid route to all the LAN destinations via the overlay tunnels:
+As mentioned above, configuring the LAN summaries is always optional. The following rules summarize the routing behavior:
 
-- In a single-VRF deployment, this can be achieved simply by adding a static default route via the entire SD-WAN zone:
-  - In the offline mode, this is automatically done by the Jinja Orchestrator
-  - In FortiManager-based deployment, this must be done externally (the Jinja Orchestrator will not create a default route)
+- Within a region:
+
+  - If the LAN summary is configured: 
+    - It is automatically advertised to all the Spokes. 
+    - In a multi-VRF deployment, this advertisement is done for each CE VRF. 
+
+  - If the LAN summary is not configured:
+    - The user must make sure that the Spokes have a valid route to all the LAN destinations via the overlay tunnels. 
+    - In a single-VRF deployment, this can be achieved simply by adding a static default route via the entire SD-WAN zone.   
+      In the offline mode, this is automatically done by the Jinja Orchestrator.   
+      In FortiManager-based deployment, this must be done externally.  
+    - In a multi-VRF deployment, such a default route must be added to each CE VRF, which becomes a burden.  
+      The Jinja Orchestrator does not handle this.
+
+- Between regions:
+
+  - If the LAN summary is configured:
+    - It is automatically advertised over the Hub-to-Hub tunnels, aggregating the individual Spoke prefixes.
+    - In a multi-VRF deployment, this advertisement is done for each CE VRF.
   
-- In a multi-VRF deployment, this default route must be added to each CE VRF, which becomes a burden. The Jinja Orchestrator does not 
-  handle this. 
+  - If the LAN summary is not configured:
+    - All individual Spoke prefixes are advertised over the Hub-to-Hub tunnels, to guarantee inter-regional reachability.
+    - These advertisements are not sent down to the Spokes of the remote region.  
+      The expectation is, again, that Spokes have a valid route (e.g. default route) to all the LAN destinations via the overlay tunnels. 
 
-As a result of the above, in a multi-VRF deployment it is recommended to configure the LAN summaries, even with a single region.
+The bottom line is: we recommend configuring LAN summaries whenever the network addressing permits that, to guarantee the most scalable 
+routing design. At the same time, we support network environments where this summarization is not possible. 
+
 
 #### Loopback Summaries
 
@@ -216,7 +234,7 @@ For example:
 |------------|---------------------|-----------------------------------------------|---------|----------------|----------|
 | `ol_type`  | profiles.interfaces | Overlay to connect to over this WAN interface | \<str\> | -(!)           | no       |
 | `ul_name`  | profiles.interfaces | Local underlay name to add to the tunnel      | \<str\> | -              | no       |
-| `hub_name` | profiles.hubs       | Hub label to use in the tunnel name           | \<str\> | H\<hub_index\> | no       |
+| `hub_name` | profiles.hubs       | Hub label to use in the tunnel name (7.4+)    | \<str\> | H\<hub_index\> | no       |
 
 An overlay tunnel will be generated from each WAN-facing interface in the Edge (Spoke) device profile to each Hub 
 serving the device region. The target overlay (to which the tunnel will connect) is defined by the 

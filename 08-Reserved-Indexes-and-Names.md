@@ -134,6 +134,7 @@ IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
    - LOCAL_REGION
    - LAN_TAG
    - REGION_OUT
+   - EDGE_OUT
    - LAN_OUT
    - LOCAL_HUB2HUB_OUT
   
