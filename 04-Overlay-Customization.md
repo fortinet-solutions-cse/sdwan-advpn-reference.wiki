@@ -212,10 +212,11 @@ For example:
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable  | Scope               | Description                                   | Values  | Default | stateful |
-|-----------|---------------------|-----------------------------------------------|---------|---------|----------|
-| `ol_type` | profiles.interfaces | Overlay to connect to over this WAN interface | \<str\> | -(!)    | no       |
-| `ul_name` | profiles.interfaces | Local underlay name to add to the tunnel      | \<str\> | -       | no       |
+| Variable   | Scope               | Description                                   | Values  | Default        | stateful |
+|------------|---------------------|-----------------------------------------------|---------|----------------|----------|
+| `ol_type`  | profiles.interfaces | Overlay to connect to over this WAN interface | \<str\> | -(!)           | no       |
+| `ul_name`  | profiles.interfaces | Local underlay name to add to the tunnel      | \<str\> | -              | no       |
+| `hub_name` | profiles.hubs       | Hub label to use in the tunnel name           | \<str\> | H\<hub_index\> | no       |
 
 An overlay tunnel will be generated from each WAN-facing interface in the Edge (Spoke) device profile to each Hub 
 serving the device region. The target overlay (to which the tunnel will connect) is defined by the 
@@ -237,6 +238,19 @@ parameter is defined. The naming convention then becomes:
 <ul_name>-H<hub_index>_<ol_type>
 ```
 
+Another option is to specify a meaningful Hub label, to be able to easily identify to which Hub a certain Spoke tunnel goes. 
+The label will be used instead of the `H<hub_index>` on all tunnels towards that Hub. To achieve that, define the label using 
+the `hub_name` parameter under the Hub definition in the `hubs` structure. The naming convention then becomes:
+
+```
+<hub_name>_<ol_type>
+<ul_name>-<hub_name>_<ol_type>
+```
+
+> Pay attention to the FOS limitations with regards to the maximum tunnel name length! 
+> Keep in mind that child tunnels (ADVPN shortcuts) add indexes to the names, making them even longer.
+> It is recommended using at most 3-4 characters for `ul_name`, `hub_name` and `ol_type`. 
+
 On the Hub side, the Dial-Up IPSEC endpoints are generated for each WAN interface with the following naming convention:
 
 ```
@@ -244,6 +258,20 @@ EDGE_<ol_type>
 ```
 
 For more advanced Spoke-to-Hub connectivity options, please refer to [this](06-Advanced-Hub-Connectivity-Options) page.
+
+The naming convention for Hub-to-Hub tunnels between different regions (see [Multi-regional Support]) is the following
+(note that the optional `hub_name` parameter is respected):
+
+```
+<region_name>_H<hub_index>_<ol_type>
+<region_name>_<hub_name>_<ol_type>
+```
+
+The naming convention for Hub-to-Hub tunnels within the same region (see [Hub-to-Hub Tunnels within the Region]) is the following (note that the `hub_name` is not used):
+
+```
+H<local_hub_index>H<remote_hub_index>_<ol_type>
+```
 
 ## Multi-regional Support
 
