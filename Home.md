@@ -42,7 +42,7 @@ Alternatively, use the navigation pane at the right or click on the individual f
 ## Overlay topology options
 
 - [Single-regional and multi-regional](04-Overlay-Customization#multi-regional-support)
-- [ADVPN within and between regions](04-Overlay-Customization#advpn)
+- [ADVPN within and between regions](04-Overlay-Customization#advpn), including Spoke-to-Spoke and Spoke-to-Hub shortcuts
 - Hub-to-Hub tunnels [within](04-Overlay-Customization#hub-to-hub-tunnels-within-the-region) and [between](04-Overlay-Customization#multi-regional-support) regions
 - [Spoke-to-Hub connectivity options: One-to-One, Many-to-One and Full-Mesh](06-Advanced-Hub-connection-options#overview)
 - [IPSEC authentication: certificate-based and PSK](04-Overlay-Customization#ipsec-authentication) 
