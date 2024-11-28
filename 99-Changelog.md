@@ -2,6 +2,11 @@
 
 ## Release 7.4
 
+**28.11.2024**
+
+   - Add optional Hub label for tunnel naming ([#32](/fortinet-solutions-cse/sdwan-advpn-reference/pull/32))
+   - Support multi-regional deployment without LAN summaries ([#33](/fortinet-solutions-cse/sdwan-advpn-reference/pull/33))
+
 **22.11.2024**
 
    - Fix: do not try to advertise LAN network when LAN IP is 'dhcp'
