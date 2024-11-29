@@ -337,11 +337,11 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable          | Scope   | Description           | Values       | Default      | stateful |
-|-------------------|---------|-----------------------|--------------|--------------|----------|
-| `intrareg_advpn`  | project | ADVPN within regions  | true / false | true         | yes      |
-| `multireg_advpn`  | project | ADVPN between regions | true / false | true (7.4+)  | yes      |
-| `spoke2hub_advpn` | project | ADVPN Spoke-to-Hub    | true / false | false (7.4+) | yes      |
+| Variable          | Scope                       | Description               | Values       | Default     | stateful |
+|-------------------|-----------------------------|---------------------------|--------------|-------------|----------|
+| `intrareg_advpn`  | project                     | ADVPN within regions      | true / false | true        | yes      |
+| `multireg_advpn`  | project                     | ADVPN between regions     | true / false | true (7.4+) | yes      |
+| `spoke2hub_advpn` | project or profiles.options | ADVPN Spoke-to-Hub (7.4+) | true / false | false       | yes      |
 
 > NOTE: Starting from Jinja Orchestrator version 7.4, the `multireg_advpn` option is supported only when `dynamic_bgp` is enabled. 
 
