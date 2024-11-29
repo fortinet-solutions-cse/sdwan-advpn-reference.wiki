@@ -2,6 +2,10 @@
 
 ## Release 7.4
 
+**29.11.2024**
+
+   - Support Hubs with different set of overlays ([#37](/fortinet-solutions-cse/sdwan-advpn-reference/pull/37))
+
 **28.11.2024**
 
    - Add optional Hub label for tunnel naming ([#32](/fortinet-solutions-cse/sdwan-advpn-reference/pull/32))
