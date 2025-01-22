@@ -2,6 +2,10 @@
 
 ## Release 7.4
 
+**22.01.2025**
+
+   - Add meaningful IKE ID ([#39](/fortinet-solutions-cse/sdwan-advpn-reference/pull/39))
+
 **29.11.2024**
 
    - Support Hubs with different set of overlays ([#37](/fortinet-solutions-cse/sdwan-advpn-reference/pull/37))
