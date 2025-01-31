@@ -391,8 +391,28 @@ When building these tunnels, the `hub2hub` parameter is also respected, allowing
 | `hub_cert_template`  | project | Certificate Template name for Hubs                | <str>        | Hub     | yes      |
 | `psk`                | project | pre-shared key (PSK), when cert_auth = false      | <str>        | S3cr3t! | yes      |
 
-When certificate-based authentication is enabled, the Certificate Template name is used as the certicicate name in the IPSEC
-configuration.
+When certificate-based authentication is enabled, the Certificate Template name is used as the certificate name in the IPSEC
+configuration. 
+
+> Jinja Orchestrator versions: 7.4+
+
+| Variable                  | Scope   | Description                                               | Values       | Default | stateful |
+|---------------------------|---------|-----------------------------------------------------------|--------------|---------|----------|
+| `cert_auth_filter`        | project | Enable certificate filtering for IPSEC authentication     | true / false | false   | yes      |
+| `edge_cert_filter`        | project | User Peer (PKI User) name for Spokes                      | <str>        | "TheCA" | yes      |
+| `hub_cert_filter`         | project | User Peer (PKI User) name for Hubs (Spoke-facing Dial-Up) | <str>        | "TheCA" | yes      |
+| `hub_cert_filter_hub2hub` | project | User Peer (PKI User) name for Hubs (Hub-to-Hub tunnels)   | <str>        | "TheCA" | yes      |
+
+By default, any valid and trusted certificate will be accepted. The above parameters can be used to restrict this behavior. 
+
+The most common example is to restrict the list of trusted CAs, because the full list of CAs trusted by the FortiGate normally contains the default Fortinet CA, it might contain public Internet CAs and so on. For the SD-WAN overlay network, the user might want to restrict the list only to the CA actually used to issue the SD-WAN node certificates (it could be a built-in FortiManager CA or an external corporate CA). Optionally, the user may want to add other constraints too.
+
+FOS supports certificate filtering using the `config user peer` object (known as "PKI User" object in the FortiManager) that is then referred under the IPSEC configuration. Jinja Orchestrator does not generate that object, leaving this task to the user. Thus, the user can include 
+any list of trusted CA certificates, as well as any other constraints supported by the FOS. The Jinja Orchestrator will only add this object
+to the generated IPSEC configuration. 
+
+Optionally, you can specify a custom name of the user peer object, to match the one you create. Otherwise, the Jinja Orchestrator will assume
+the name "TheCA", as shown in the table above.
 
 ## Redundant IPSEC Tunnels ("monitor" feature)
 

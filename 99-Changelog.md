@@ -2,6 +2,10 @@
 
 ## Release 7.4
 
+**31.01.2025**
+
+   - Support certificate filtering during IPSEC authentication ([#40](/fortinet-solutions-cse/sdwan-advpn-reference/pull/40))
+
 **22.01.2025**
 
    - Add meaningful IKE ID ([#39](/fortinet-solutions-cse/sdwan-advpn-reference/pull/39))
