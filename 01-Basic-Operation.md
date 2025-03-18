@@ -15,7 +15,7 @@ Generally, there are two ways of using the Jinja Orchestrator:
 
 - It can be used as part of the FortiManager-based SD-WAN deployment, thanks to the Jinja engine built into the FortiManager 7.0.1+.
   The Jinja Orchestrator is used to generate the foundation of your SD-WAN project, supplemented by other templates available in the 
-  FortiManager. Our [Deployment Guide for MSSPs (Release 7.2)](https://docs.fortinet.com/document/fortigate/7.2.0/sd-wan-deployment-for-mssps/705134/introduction) contains more information about using the Jinja Orchestrator in this way.
+  FortiManager. Our [Deployment Guide for MSSPs (Release 7.4)](https://docs.fortinet.com/document/fortigate/7.4.0/sd-wan-deployment-for-mssps/705134/introduction) contains more information about using the Jinja Orchestrator in this way.
 
 - It can also be used for an offline rendering (without the FortiManager), thanks to a simple renderer written in Python. 
   It will generate a set of plain-text files with FOS configuration for each device, which you can simply copy-paste to your
@@ -23,7 +23,7 @@ Generally, there are two ways of using the Jinja Orchestrator:
   Project Template. Please check the README file in the repository for more details about the offline renderer. 
 
 In both cases, the user describes the project in the Project Template, provides the necessary variables and lets the Jinja Orchestrator 
-generate the CLI configuration. We recommend studying [this](https://docs.fortinet.com/document/fortigate/7.2.0/sd-wan-deployment-for-mssps/675437/preparing-jinja-templates) chapter in our official "Deployment Guide for MSSPs" for more details 
+generate the CLI configuration. We recommend studying [this](https://docs.fortinet.com/document/fortigate/7.4.0/sd-wan-deployment-for-mssps/675437/preparing-jinja-templates) chapter in our official "Deployment Guide for MSSPs" for more details 
 about the template structure.
 
 
@@ -32,7 +32,7 @@ about the template structure.
 ## Where to Start?
 
 We recommend starting from one of the provided Project Template examples.  
-Refer also to the [dedicated page](06-Project-Template-Examples) on this topic. 
+Refer also to the [dedicated page](07-Project-Template-Examples) on this topic. 
 
 ## Project Variables
 

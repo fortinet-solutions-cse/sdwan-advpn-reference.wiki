@@ -1,6 +1,8 @@
 In this Wiki we document currently supported options and features.  
 It is a good idea to start reading from the [first](01-Basic-Operation) page. 
 Alternatively, use the navigation pane at the right or click on the individual features in the list below to get more details.
+
+You can track the latest additions and fixes [here](99-Changelog).
  
 # Supported Features
 
