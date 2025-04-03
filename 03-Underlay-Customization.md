@@ -218,6 +218,92 @@ Example:
 %}
 ```
 
+## LAG (802.3ad)
+
+> Jinja Orchestrator versions: 7.4+
+
+| Variable    | Scope               | Description      | Values       | Default | stateful |
+|-------------|---------------------|------------------|--------------|---------|----------|
+| `aggregate` | profiles.interfaces | LAG Interface    | true / false | false   | no       |
+
+- The LAG Interface itself is identified by setting aggregate to 'true'. Apart from that, 
+  it is configured as any other L3 interface (e.g. it can be WAN-facing or LAN-facing, 
+  there can be additional VLAN interfaces defined on top of it and so on).
+
+- The LAG members are identified by setting their role to 'lag_member'. 
+  They must also set their parent to the name of the LAG interface.
+
+Example (here two physical interfaces internal1 and internal2 form a LAG called lag_lan):
+
+```j2
+{% set profiles = {
+    'MyBranch': {
+      'interfaces': [
+        {
+          'name': 'lag_lan',
+          'role': 'lan',
+          'ip': lan_ip,
+          'aggregate': true
+        },
+        {
+          'name': 'internal1',
+          'role': 'lag_member',
+          'parent': 'lag_lan'
+        },
+        {
+          'name': 'internal2',
+          'role': 'lag_member',
+          'parent': 'lag_lan'
+        }
+      ]
+    }     
+
+  }
+%}
+```
+
+Here is a more complex example, with two VLANs defined on top of the LAG (note the role set to 'undefined' on the LAG interface):
+
+```j2
+{% set profiles = {
+    'MyBranch': {
+      'interfaces': [
+         {
+            'name': 'lag_lan',
+            'role': 'undefined',
+            'aggregate': true
+         },
+         {
+            'name': 'internal1',
+            'role': 'lag_member',
+            'parent': 'lag_lan'
+         },
+         {
+            'name': 'internal2',
+            'role': 'lag_member',
+            'parent': 'lag_lan'
+         },         
+         {
+             'name': 'vl_users',
+             'role': 'lan',
+             'ip': users_ip,
+             'vlanid': 10,
+             'parent': 'lag_lan'
+         },
+         {
+             'name': 'vl_servers',
+             'role': 'lan',
+             'ip': servers_ip,
+             'vlanid': 20,
+             'parent': 'lag_lan'
+         }       
+       ]
+    }     
+
+  }
+%}
+```
+
 ## VRFs
 
 > Jinja Orchestrator versions: 7.2+

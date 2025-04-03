@@ -2,6 +2,11 @@
 
 ## Release 7.4
 
+**03.04.2025**
+
+   - Support LAG (802.3ad Aggregate Interfaces) ([#42](/fortinet-solutions-cse/sdwan-advpn-reference/pull/42))
+   - Fix: allow changing default IP on the "fortilink" interfaces
+
 **31.01.2025**
 
    - Support certificate filtering during IPSEC authentication ([#40](/fortinet-solutions-cse/sdwan-advpn-reference/pull/40))
