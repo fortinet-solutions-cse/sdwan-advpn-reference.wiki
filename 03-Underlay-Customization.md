@@ -226,11 +226,11 @@ Example:
 |-------------|---------------------|------------------|--------------|---------|----------|
 | `aggregate` | profiles.interfaces | LAG Interface    | true / false | false   | no       |
 
-- The LAG Interface itself is identified by setting aggregate to 'true'. Apart from that, 
+- The LAG Interface itself is identified by setting `aggregate` to 'true'. Apart from that, 
   it is configured as any other L3 interface (e.g. it can be WAN-facing or LAN-facing, 
   there can be additional VLAN interfaces defined on top of it and so on).
 
-- The LAG members are identified by setting their role to 'lag_member'. 
+- The LAG members are identified by setting their `role` to 'lag_member'. 
   They must also set their parent to the name of the LAG interface.
 
 Example (here two physical interfaces internal1 and internal2 form a LAG called lag_lan):
