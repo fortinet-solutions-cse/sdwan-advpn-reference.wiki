@@ -21,7 +21,7 @@ You can track the latest additions and fixes [here](99-Changelog).
 - [VLAN tagging](03-Underlay-Customization#vlans)
 - [PPPoE support](03-Underlay-Customization#pppoe) (7.4+)
 - [Bridging](03-Underlay-Customization#bridging) (built-in hardware switches, incl. virtual-switch-vlan support)
-- [LAG support](03-Underlay-Customization#lag-8023ad)
+- [LAG support](03-Underlay-Customization#lag-8023ad-and-redundant-interface)
 - [FEX support](03-Underlay-Customization#managed-fortiextender-fex)
 - [FortiLink (SD-Branch) support](03-Underlay-Customization#managed-fortiswitch-fortilink)
 - [DHCP Server](03-Underlay-Customization#dhcp-server) for LAN clients
