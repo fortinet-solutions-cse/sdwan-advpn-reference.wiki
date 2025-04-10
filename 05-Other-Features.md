@@ -73,6 +73,45 @@ next
   community will, by default, have a value of "65000:99" for such regions.
 
 
+#
+
+> Jinja Orchestrator versions: 7.4+
+
+| Variable | Scope                       | Description      | Values       | Default | stateful |
+|----------|-----------------------------|------------------|--------------|---------|----------|
+| `vdom`   | project or profiles.options | SD-WAN VDOM name | e.g. 'CustX' | 'root'  | no       |
+
+By default, it is assumed that the SD-WAN is configured in the "root" VDOM. 
+If this is not the case, you can specify the VDOM name, using `vdom` parameter. 
+
+This optional parameter can be set either globally (for the entire project):
+
+```j2
+{% set vdom = "CustX" %}
+```
+
+...or per profile (this overrides the global value):
+
+```j2
+{% set profiles = {
+    'MultiVdomBranch': {
+      'options': {
+        'vdom': "CustX"
+      },
+      'interfaces': [
+        # ...
+      ]
+    }
+  }
+%}
+```
+
+Note that we DO NOT support multiple SD-WAN VDOMs on the same device. 
+For example, we generate several special interfaces with fixed names (such as "Lo", "Lo-HC"...), 
+and this would cause conflicts if you tried to do it in multiple VDOMs. 
+That is why there must be only one SD-WAN VDOM on the device. It's just that it doesn't have to be the "root" VDOM.
+
+
 # Offline Rendering Options
 
 > Jinja Orchestrator versions: 7.4
