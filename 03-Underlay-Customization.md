@@ -231,7 +231,7 @@ Example:
   it is configured as any other L3 interface (e.g. it can be WAN-facing or LAN-facing, 
   there can be additional VLAN interfaces defined on top of it and so on).
 
-- The Redundant Interface is almost the same, except that we set `redundant` to `true` (instead of `aggregate`).
+- The Redundant Interface is almost the same, except that we set `redundant` to 'true' (instead of `aggregate`).
 
 - The LAG/Redundant members are identified by setting their `role` to 'lag_member'. 
   They must also set their parent to the name of the LAG/Redundant interface.
