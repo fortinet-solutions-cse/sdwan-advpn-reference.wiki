@@ -2,6 +2,11 @@
 
 ## Release 7.4
 
+**10.04.2025**
+
+   - Support non-root VDOM ([#44](/fortinet-solutions-cse/sdwan-advpn-reference/pull/44))
+   - Support Redundant Interfaces ([#45](/fortinet-solutions-cse/sdwan-advpn-reference/pull/45))
+
 **03.04.2025**
 
    - Support LAG (802.3ad Aggregate Interfaces) ([#42](/fortinet-solutions-cse/sdwan-advpn-reference/pull/42))
