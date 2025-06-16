@@ -160,7 +160,7 @@ Note that the value of the variable (`isp1_ip` and `lan_ip` in the above example
 
 ## PPPoE 
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 | Variable         | Scope               | Description    | Values  | Default | stateful |
 |------------------|---------------------|----------------|---------|---------|----------|

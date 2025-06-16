@@ -55,4 +55,5 @@ You can track the latest additions and fixes [here](99-Changelog).
 ## Other features
 
 - [Automatic System Zone creation for FW policies](05-Other-Features#automatic-system-zone-creation)
+- [Non-Root VDOM support](05-Other-Features#non-root-vdom-support) (7.4+)
 - [CRL support](05-Other-Features#crl-support) on Hubs (7.4+)

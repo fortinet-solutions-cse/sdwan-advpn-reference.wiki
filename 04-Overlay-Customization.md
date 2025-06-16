@@ -2,7 +2,7 @@
 
 ## Dynamic BGP on Loopback (unified)
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 
 ### Basic Settings
@@ -113,6 +113,7 @@ assigned to VRF=0.
 Note that reconfiguration between single-VRF and multi-VRF deployment is **supported**. The Jinja Orchestrator also takes care of deleting the 
 unused inter-VRF links, when switching from a multi-VRF to a single-VRF deployment (see also the description of the stateful `allow_dia` parameter
 on [this](03-Underlay-Customization#vrfs) page).
+
 
 ### LAN and Loopback Summaries
 
@@ -297,7 +298,7 @@ H<local_hub_index>H<remote_hub_index>_<ol_type>
 
 Hub-to-Hub tunnels between regions are automatically generated when more than one region is defined. Hub-to-Hub EBGP peering is generated as well. By default, the Hub-to-Hub tunnels are built over all available overlays, if they are matching on both Hubs. 
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 | Variable   | Scope         | Description                         | Values       | Default | stateful |
 |------------|---------------|-------------------------------------|--------------|---------|----------|
@@ -347,7 +348,7 @@ Hub-to-Hub tunnels over certain overlays can be skipped, by adding `hub2hub = fa
 
 ## Dynamic BGP Options
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 | Variable   | Scope   | Description                                   | Values  | Default | stateful |
 |------------|---------|-----------------------------------------------|---------|---------|----------|
@@ -377,6 +378,69 @@ Example (includes ASNs from 65000 to 65009):
 
 Hub-to-Hub tunnels within the region are optional and used only for Hub-to-Hub traffic (that is, only the LAN prefixes on the Hubs are advertised).
 When building these tunnels, the `hub2hub` parameter is also respected, allowing to skip certain overlays (see [above](04-Overlay-Customization#multi-regional-support)). 
+
+
+## Advanced BGP Options
+
+### BGP Route Reflection
+
+> Jinja Orchestrator versions: 7.6+
+
+| Variable | Scope              | Description                          | Values       | Default | stateful |
+|----------|--------------------|--------------------------------------|--------------|---------|----------|
+| `bgp_rr` | project or peering | Explicitly enable BGP RR on the Hubs | true         | -       | yes      |
+
+By default, BGP Route Reflection (RR) is enabled on the Hubs, when the following two conditions are met: 
+
+- Dynamic BGP is **disabled**
+- Intra-region ADVPN is **enabled**
+
+In this combination, BGP RR is mandatory for the correct operation of ADVPN. 
+
+Sometimes it may be desirable to enable BGP RR even when Dynamic BGP is in use. For example, some of the LAN prefixes might not 
+fall under the configured LAN summary, and therefore they must be advertised to the Spokes (reflected) individually.
+To support this use case, you can explicitly enable BGP RR, using `bgp_rr` parameter, even when Dynamic BGP is enabled. 
+As shown in the table above, this optional parameter can be configured either globally or per-peering. 
+
+Normally, the scope of the reflection will be limited in this use case (otherwise Dynamic BGP could be disabled altogether, resulting in 
+the traditional RR-based design). The scope limiting must be configured outside of the Jinja Orchestrator (for example, by adding an appropriate 
+route-map-out on the Hubs).
+
+### Tag-based Resolution
+
+> Jinja Orchestrator versions: 7.6+
+
+| Variable           | Scope                       | Description                                               | Values                               | Default | stateful |
+|--------------------|-----------------------------|-----------------------------------------------------------|--------------------------------------|---------|----------|
+| `tag_resolve_mode` | project or profiles.options | Explicitly select Tag-based Resolution mode on the Spokes | disable, preferred, merge, merge-all | -       | yes      |
+
+When `advpn2 = false`, then by default, Tag-based Resolution is configured on the Spokes in "merge" mode. 
+This is mandatory for the correct operation of the "BGP on Loopback" design without ADVPN 2.0. 
+
+When `advpn2 = true`, then by default, Tag-based Resolution is disabled. 
+
+Sometimes it may be desirable to enable Tag-based Resolution even with ADVPN 2.0. 
+An optional parameter `tag_resolve_mode` can be used for this purpose. 
+As shown in the table above, this parameter can be configured either globally or per profile. 
+
+For example:
+
+```j2
+{% set profiles = {
+    'SingleLinkSpoke': {
+      'options': {
+        'advpn2': true,
+        'dynamic_bgp': true,
+        'tag_resolve_mode': 'merge-all'
+      },
+      'interfaces': [
+        # ...
+      ]
+    }
+  }
+%}
+```
+
 
 # Other Settings
 

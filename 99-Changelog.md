@@ -1,5 +1,16 @@
 # Changelog
 
+## Release 7.6
+
+**16.06.2025**
+
+   - Public release
+
+   - **[IMPORTANT]** Starting from this release, for the FortiManager-based deployment, the Project Template must be called **"00-Project"** 
+     (rather than simply "Project", as in the previous releases). This improves usability, because the Project Template will 
+     now always be at the top of the CLI Template list in the FortiManager GUI. 
+     - No change is necessary when using offline rendering.
+
 ## Release 7.4
 
 **10.04.2025**

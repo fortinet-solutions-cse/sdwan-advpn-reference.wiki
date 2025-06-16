@@ -140,7 +140,7 @@ At the very minimum, each Hub must have its loopback value (`lo_bgp`) and the li
 The overlays are those referred using the `ol_type` parameter in the device profiles.
 The Spokes will build IPSEC tunnels to them, using the information defined here. 
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 | Variable      | Scope        | Description                     | Values                 | Default | stateful |
 |---------------|--------------|---------------------------------|------------------------|---------|----------|

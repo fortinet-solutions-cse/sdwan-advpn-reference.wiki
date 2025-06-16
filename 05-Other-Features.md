@@ -22,7 +22,7 @@ there is a default name that can be changed.
 
 # CRL Support
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 | Variable        | Scope   | Description                   | Values       | Default | stateful |
 |-----------------|---------|-------------------------------|--------------|---------|----------|
@@ -114,7 +114,7 @@ That is why there must be only one SD-WAN VDOM on the device. It's just that it 
 
 # Offline Rendering Options
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 | Variable          | Scope               | Description                                                | Values             | Default | stateful |
 |-------------------|---------------------|------------------------------------------------------------|--------------------|---------|----------|
@@ -131,7 +131,7 @@ These parameters are currently ignored, when using the Jinja Orchestrator for th
 
 # Stateful Enforcement
 
-> Jinja Orchestrator versions: 7.4
+> Jinja Orchestrator versions: 7.4+
 
 | Variable          | Scope                       | Description                                         | Values       | Default |
 |-------------------|-----------------------------|-----------------------------------------------------|--------------|---------|
