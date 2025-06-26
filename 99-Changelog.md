@@ -2,6 +2,10 @@
 
 ## Release 7.6
 
+**26.06.2025**
+
+   - Fix: properly support a list of IPSEC tunnels to monitor (for Redundant IPSEC tunnels)
+
 **16.06.2025**
 
    - Public release
@@ -12,6 +16,10 @@
      - No change is necessary when using offline rendering.
 
 ## Release 7.4
+
+**26.06.2025**
+
+   - Fix: properly support a list of IPSEC tunnels to monitor (for Redundant IPSEC tunnels)
 
 **10.04.2025**
 

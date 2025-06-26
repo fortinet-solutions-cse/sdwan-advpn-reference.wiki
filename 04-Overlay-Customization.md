@@ -493,7 +493,11 @@ The most general definition is as follows. A backup group contains several WAN i
 
 The concept is implemented using the IPSEC "monitor" feature available in FOS, also known as "redundant VPN" (see [here](https://docs.fortinet.com/document/fortigate/7.2.6/administration-guide/432685/manual-redundant-vpn-configuration)). 
 
-In FOS 7.2, a backup tunnel can monitor only a single "main" tunnel. Therefore, the backup group must currently include only one non-backup interface and one or more backup interfaces. The tunnels over each backup interface will monitor the tunnel over the non-backup interface within the same backup group. Note that in the future FOS releases we will be able to lift this limitation. 
+In FOS 7.2, a backup tunnel can monitor only a single "main" tunnel. Therefore, the backup group must include only one non-backup interface and one or more backup interfaces. Starting from FOS 7.4, this limitation no longer applies: the backup group can include multiple non-backup 
+interfaces. The tunnels over each backup interface will monitor the tunnels over the non-backup interfaces within the same backup group. 
+
+**IMPORTANT:** Under the current implementation, the backup interfaces MUST be specified after all the non-backup interfaces of their
+respective backup group. Any non-backup interface specified after the backup interface will be ignored. 
 
 Let's consider the most common example:
 
@@ -535,6 +539,7 @@ There are two optional parameters added to the device profiles on per-interface 
 - `backup` (true/false) defines whether an interface is designated as backup or not
 
 In the above example, "wan1" and "wan2" belong to the same backup group, in which "wan2" is designated as backup.
+As noted above, it is important to have the "wan2" interface AFTER the "wan1".
 
 Let's assume that we have a Dual-Hub region, so that this example profile is expected to generate four overlay tunnels: H1_INET, H1_LTE, H2_INET and H2_LTE. The configuration above will result in the following redundant VPN configuration:
 
