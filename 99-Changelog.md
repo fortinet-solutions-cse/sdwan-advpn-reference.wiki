@@ -2,6 +2,10 @@
 
 ## Release 7.6
 
+**30.09.2025**
+
+   - Use the new "remote-probe-timeout" in remote health-check on the Hubs (only for offline rendering, 7.6.4+)
+
 **26.06.2025**
 
    - Fix: properly support a list of IPSEC tunnels to monitor (for Redundant IPSEC tunnels)
