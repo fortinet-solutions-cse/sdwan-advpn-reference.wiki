@@ -378,7 +378,7 @@ Example (includes ASNs from 65000 to 65009):
 |--------------------|---------|-----------------------------------|--------------|---------|----------|
 | `intrareg_hub2hub` | project | Hub-to-Hub tunnels within regions | true / false | false   | no       |
 
-Hub-to-Hub tunnels within the region are optional and used only for Hub-to-Hub traffic (that is, only the LAN prefixes on the Hubs are advertised).
+Hub-to-Hub tunnels within the region are optional and used only for Hub-to-Hub traffic (that is, only the LAN prefixes of the Hubs are advertised).
 
 As with the inter-regional Hub-to-Hub tunnels, also the tunnels within the region are generated, by default, between the WAN-facing 
 interfaces of the Hubs. The `hub2hub` parameter is also respected, allowing to skip certain overlays (see [above](04-Overlay-Customization#multi-regional-support)). 
@@ -389,7 +389,7 @@ interfaces of the Hubs. The `hub2hub` parameter is also respected, allowing to s
 > Jinja Orchestrator versions: 7.4+
 
 As explained above, by default, Hub-to-Hub tunnels are generated over the WAN-facing interfaces. Alternatively, there is an option 
-to define dedicated backbone interfaces for this purpose. Their must have `role = backbone`. 
+to define dedicated backbone interfaces for this purpose. They must have `role = backbone`. 
 
 The difference between WAN-facing and backbone interfaces is that the latter is not used for the Spoke connectivity. 
 It is only used for the Hub-to-Hub tunnels (both inter-regional and intra-regional). 
