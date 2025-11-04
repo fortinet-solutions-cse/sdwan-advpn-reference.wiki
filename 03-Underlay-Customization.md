@@ -116,6 +116,7 @@ are available only for certain roles. The following roles are currently supporte
 
 - `wan`: a WAN-facing Layer3 interface (incl. physical, VLAN, IRB...)
 - `lan`: a LAN-facing Layer3 interface (incl. physical, VLAN, IRB...)
+- `backbone`: a Backbone Layer3 interface (incl. physical, VLAN, IRB...), dedicated for Hub-to-Hub tunnels
 - `sd_branch`: a Fortilink member (usually connected to a FortiSwitch)
 - `bridge`: a virtual-switch (built-in hardware switch) member
 - `trunk`: 802.1Q trunk (for virtual-vlan-switch feature)

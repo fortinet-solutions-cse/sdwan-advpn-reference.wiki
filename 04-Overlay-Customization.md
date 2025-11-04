@@ -296,7 +296,9 @@ H<local_hub_index>H<remote_hub_index>_<ol_type>
 
 > Jinja Orchestrator versions: 7.2+
 
-Hub-to-Hub tunnels between regions are automatically generated when more than one region is defined. Hub-to-Hub EBGP peering is generated as well. By default, the Hub-to-Hub tunnels are built over all available overlays, if they are matching on both Hubs. 
+Hub-to-Hub tunnels between regions are automatically generated when more than one region is defined. Hub-to-Hub EBGP peering is generated as well. By default, the Hub-to-Hub tunnels are generated between all the WAN-facing interfaces of the Hubs, as long as 
+their overlays are matching (as specified by the `ol_type` parameter on the WAN-facing interface and the `overlays` list of 
+the target Hub).
 
 > Jinja Orchestrator versions: 7.4+
 
@@ -377,7 +379,102 @@ Example (includes ASNs from 65000 to 65009):
 | `intrareg_hub2hub` | project | Hub-to-Hub tunnels within regions | true / false | false   | no       |
 
 Hub-to-Hub tunnels within the region are optional and used only for Hub-to-Hub traffic (that is, only the LAN prefixes on the Hubs are advertised).
-When building these tunnels, the `hub2hub` parameter is also respected, allowing to skip certain overlays (see [above](04-Overlay-Customization#multi-regional-support)). 
+
+As with the inter-regional Hub-to-Hub tunnels, also the tunnels within the region are generated, by default, between the WAN-facing 
+interfaces of the Hubs. The `hub2hub` parameter is also respected, allowing to skip certain overlays (see [above](04-Overlay-Customization#multi-regional-support)). 
+
+
+## Backbone for Hub-to-Hub Connectivity
+
+> Jinja Orchestrator versions: 7.4+
+
+As explained above, by default, Hub-to-Hub tunnels are generated over the WAN-facing interfaces. Alternatively, there is an option 
+to define dedicated backbone interfaces for this purpose. Their must have `role = backbone`. 
+
+The difference between WAN-facing and backbone interfaces is that the latter is not used for the Spoke connectivity. 
+It is only used for the Hub-to-Hub tunnels (both inter-regional and intra-regional). 
+
+While technically it is possible to build the Hub-to-Hub tunnels over both the WAN-facing and the backbone interfaces, 
+it is probably more common to disable the Hub-to-Hub tunnels over the WAN-facing interfaces when the backbone exists. 
+The `hub2hub` parameter can be used for this purpose, as shown in the below example. 
+
+Example:
+
+- "port1" is a WAN interface. An overlay called "INET" is configured over it. A Dial-Up endpoint called "EDGE_INET" will be generated for the Spoke tunnels. No Hub-to-Hub tunnels will be generated, because we have `hub2hub = false` set for this overlay.
+
+- "port7" is a backbone interface. An overlay called "BB" is configured over it. No Dial-Up endpoints will be generated here. But the Hub-to-Hub tunnels will be generated. In our example, on the Hub "site1-H1" there will be a tunnel generated towards the remote region "East". This tunnel will be called "EAST_H1_BB". 
+
+```j2
+{# Regions #}
+{% set regions = {
+    'West': {
+      'as': '65001',
+      'lo_summary': '10.200.1.0/24',
+      'lan_summary': '10.0.0.0/14',
+      'hubs': [ 'site1-H1' ]
+    },
+    'East': {
+      'as': '65002',
+      'lo_summary': '10.200.2.0/24',
+      'lan_summary': '10.4.0.0/14',
+      'hubs': [ 'site2-H1' ]
+    }
+  }
+%}
+
+{# Device Profiles #}
+{% set profiles = {
+
+   'Hub': {
+      'interfaces': [
+         {
+            'name': 'port1',
+            'role': 'wan',
+            'ol_type': 'INET',
+            'ip': 'dhcp'
+         },
+         {
+            'name': 'port7',
+            'role': 'backbone',
+            'ol_type': 'BB',
+            'ip': 'dhcp'
+         }
+      ]
+   }
+
+  }
+%}
+
+{# Hubs #}
+{% set hubs = {
+
+    'site1-H1': {
+      'lo_bgp': '10.200.1.253',
+      'overlays': {
+        'INET': {
+          'wan_ip': '100.64.1.1'
+        },
+        'BB': {
+          'wan_ip': '172.16.1.5'
+        }
+      }
+    },
+
+    'site2-H1': {
+      'lo_bgp': '10.200.2.253',      
+      'overlays': {
+        'INET': {
+          'wan_ip': '100.64.4.1'
+        },
+        'BB': {
+          'wan_ip': '172.16.4.5'
+        }
+      }
+    }    
+
+  }
+%}
+```
 
 
 ## Advanced BGP Options

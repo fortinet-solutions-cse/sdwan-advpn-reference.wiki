@@ -2,6 +2,10 @@
 
 ## Release 7.6
 
+**04.11.2025**
+
+   - Support backbone interfaces for Hub-to-Hub tunnels, new 'backbone' role ([#55](https://github.com/fortinet-solutions-cse/sdwan-advpn-reference/pull/55))
+
 **30.09.2025**
 
    - Use the new "remote-probe-timeout" in remote health-check on the Hubs (only for offline rendering, 7.6.4+)
@@ -20,6 +24,10 @@
      - No change is necessary when using offline rendering.
 
 ## Release 7.4
+
+**04.11.2025**
+
+   - Support backbone interfaces for Hub-to-Hub tunnels, new 'backbone' role ([#54](https://github.com/fortinet-solutions-cse/sdwan-advpn-reference/pull/54))
 
 **26.06.2025**
 
