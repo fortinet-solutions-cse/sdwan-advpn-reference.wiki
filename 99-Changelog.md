@@ -2,6 +2,10 @@
 
 ## Release 7.6
 
+**21.04.2026**
+
+   - Support PQC for IPSEC key exchange ([#60](https://github.com/fortinet-solutions-cse/sdwan-advpn-reference/pull/60))
+
 **04.11.2025**
 
    - Support backbone interfaces for Hub-to-Hub tunnels, new 'backbone' role ([#55](https://github.com/fortinet-solutions-cse/sdwan-advpn-reference/pull/55))
