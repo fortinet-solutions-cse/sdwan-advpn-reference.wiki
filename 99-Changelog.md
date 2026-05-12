@@ -2,6 +2,10 @@
 
 ## Release 7.6
 
+**12.05.2026**
+
+   - Fix: explicitly set IKE keylife on Hubs
+
 **21.04.2026**
 
    - Support PQC for IPSEC key exchange ([#60](https://github.com/fortinet-solutions-cse/sdwan-advpn-reference/pull/60))
