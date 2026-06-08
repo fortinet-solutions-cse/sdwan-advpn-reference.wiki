@@ -2,6 +2,10 @@
 
 ## Release 7.6
 
+**08.06.2026**
+
+   - Fix: specify DH groups for IKE phase2, support FSS
+
 **12.05.2026**
 
    - Fix: explicitly set IKE keylife on Hubs
