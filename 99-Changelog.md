@@ -2,6 +2,10 @@
 
 ## Release 7.6
 
+**19.06.2026**
+
+   - Fix: Update PQC config syntax (FOS 7.6.7+)
+
 **08.06.2026**
 
    - Fix: specify DH groups for IKE phase2, support FSS
