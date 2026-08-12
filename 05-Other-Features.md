@@ -209,12 +209,12 @@ On Spokes and Hubs:
 
 On Spokes:
 
-- Cleanup unused inter-VRF links based on the region's VRF list (can be used for offline rendering)
+- Only versions 7.2-7.6: Cleanup unused inter-VRF links based on the region's VRF list (can be used for offline rendering)
 
 On Hubs:
 
 - Purge and reconfigure all BGP networks (requires also `strict_peering`)
 - Delete unused static route entry 101 (reserved for the LAN summary blackhole)
 - Delete unused static route entry 103 (reserved for the regional loopback summary)
-- Cleanup unused inter-VRF links based on the region's VRF list (can be used for offline rendering)
+- Only versions 7.2-7.6: Cleanup unused inter-VRF links based on the region's VRF list (can be used for offline rendering)
 - Delete unused "TheCA" CRL entry

@@ -79,11 +79,11 @@ Each peering must contain the `dynamic_bgp` value ("true" for RR-less, "false" f
 
 ### Multi-VRF Support (Segmentation over Single Overlay)
 
-| Variable           | Scope   | Description                                | Values                 | Default         | stateful |
-|--------------------|---------|--------------------------------------------|------------------------|-----------------|----------|
-| `pe_vrf`           | project | PE VRF for multi-VRF deployments           | \<int\>                | 1               | yes      |
-| `vrf_leak_summary` | project | Internal subnet to use for inter-VRF links | e.g. '10.200.255.0/24' | 10.200.255.0/24 | yes      |
-| `vrf_rt_as`        | project | Base ASN to use for RD/RT values           | e.g. '65000'           | 65000           | yes      |
+| Variable           | Scope   | Description                                          | Values                 | Default         | stateful |
+|--------------------|---------|------------------------------------------------------|------------------------|-----------------|----------|
+| `pe_vrf`           | project | PE VRF for multi-VRF deployments                     | \<int\>                | 1               | yes      |
+| `vrf_leak_summary` | project | Internal subnet to use for inter-VRF links (7.2-7.6) | e.g. '10.200.255.0/24' | 10.200.255.0/24 | yes      |
+| `vrf_rt_as`        | project | Base ASN to use for RD/RT values                     | e.g. '65000'           | 65000           | yes      |
 
 This unified design flavor can be used both for single-VRF is multi-VRF deployments.
 Most of the necessary distinctions have been already mentioned on the previous pages. Here we summarize them for convenience.
@@ -101,18 +101,19 @@ In order to prepare multi-VRF deployment, the following elements must be configu
 - CE VRFs must be assigned to the LAN interfaces in the device profiles, using the `vrf` parameter, as explained on [this](03-Underlay-Customization#vrfs) page. 
   Any interface without an explicit VRF value will be assigned to the PE VRF.
 
-  - CE VRFs for which Internet access is required must be configured with `allow_dia` parameter (in reality, the configuration is per interface, 
-  although the effect is for the entire CE VRF).
+  - In versions 7.2-7.6, CE VRFs for which Internet access is required must be configured with `allow_dia` parameter (in reality, the configuration is per interface, 
+  although the effect is for the entire CE VRF). For 8.0+, this is needed only for the offline rendering (without the FortiManager).
 
-  - There is a default internal subnet which is used by default for all inter-VRF links. It can be overriden by an optional global variable listed above.
+  - There is a default internal subnet which is used by default for all inter-VRF links in versions 7.2-7.6. It can be overriden by an optional global variable listed above.
+    In version 8.0+, no inter-VRF links are generated.
 
 If a region does not contain any VRFs, it is considered to be a single-VRF deployment. As a result, multi-VRF encapsulation is not enabled on the 
-IPSEC tunnels, MP-BGP configuration is not generated, inter-VRF links are not created and all the interfaces without an explicit VRF value are 
+IPSEC tunnels, MP-BGP configuration is not generated, inter-VRF links are not created (7.2-7.6) and all the interfaces without an explicit VRF value are 
 assigned to VRF=0.
 
-Note that reconfiguration between single-VRF and multi-VRF deployment is **supported**. The Jinja Orchestrator also takes care of deleting the 
-unused inter-VRF links, when switching from a multi-VRF to a single-VRF deployment (see also the description of the stateful `allow_dia` parameter
-on [this](03-Underlay-Customization#vrfs) page).
+Note that reconfiguration between single-VRF and multi-VRF deployment is **supported**. 
+For versions 7.2-7.6, the Jinja Orchestrator also takes care of deleting the unused inter-VRF links, when switching from a multi-VRF to a single-VRF deployment 
+(see also the description of the stateful `allow_dia` parameter on [this](03-Underlay-Customization#vrfs) page).
 
 
 ### LAN and Loopback Summaries

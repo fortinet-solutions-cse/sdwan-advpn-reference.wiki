@@ -25,7 +25,7 @@ end
 
 ## Static Routes
 
-Entries starting from 100 (and above 4000 for inter-VRF links):
+Entries starting from 100 (and above 4000 for inter-VRF links - only versions 7.2-7.6):
 
 ```j2
 config router static
@@ -42,7 +42,7 @@ config router static
    # regional lo_summary (Hubs)
    next
    edit {{ 4000 + i.vrf }}
-   # vrf_link defaults
+   # vrf_link defaults (only versions 7.2-7.6)
    next
 end
 ```
@@ -98,7 +98,7 @@ end
 
 ## VLANs
 
-IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}`
+IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}` (only up to 7.6)
 
 # Values
 

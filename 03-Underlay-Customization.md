@@ -312,12 +312,12 @@ Here is a more complex example, with two VLANs defined on top of the LAG (note t
 
 > Jinja Orchestrator versions: 7.2+
 
-| Variable        | Scope               | Description                            | Values          | Default      | stateful |
-|-----------------|---------------------|----------------------------------------|-----------------|--------------|----------|
-| `vrf`           | profiles.interfaces | VRF ID                                 | e.g. '11'       | -            | yes      |
-| `allow_dia`     | profiles.interfaces | Allow Internet access from this CE VRF | true / false    | false        | yes      |
-| `leak_npu_link` | profiles.options    | Name of NP inter-VRF interface         | e.g. 'npu_link' | sw vdom-link | no       |
-| `pe_vrf`        | project             | PE VRF for multi-VRF deployments (7.4) | \<int\>         | 1            | yes      |
+| Variable        | Scope               | Description                              | Values          | Default      | stateful |
+|-----------------|---------------------|------------------------------------------|-----------------|--------------|----------|
+| `vrf`           | profiles.interfaces | VRF ID                                   | e.g. '11'       | -            | yes      |
+| `allow_dia`     | profiles.interfaces | Allow Internet access from this CE VRF   | true / false    | false        | yes      |
+| `leak_npu_link` | profiles.options    | Name of NP inter-VRF interface (7.2-7.6) | e.g. 'npu_link' | sw vdom-link | no       |
+| `pe_vrf`        | project             | PE VRF for multi-VRF deployments (7.4+)  | \<int\>         | 1            | yes      |
 
 Optionally, any Layer3 interface can be assigned to a custom VRF:
 
@@ -349,8 +349,13 @@ Note that even in a single-VRF deployment individual interfaces can be assigned 
 configuration apart from this VRF assignment. That is, the overlay configuration will remain single-VRF. Nevertheless, this can be useful
 to separate the underlay interfaces into separate VRFs or to define a VRF which is not expected to be part of the SD-WAN overlay network.
 
-In a multi-VRF deployment, Internet access can be provided for CE VRFs with an optional `allow_dia` parameter (set per LAN interface, 
-although effectively it is applied per the entire CE VRF):
+When it comes to the Internet access in multi-VRF deployments, the implementation varies significantly between version 8.0 and
+everything before that (7.2-7.6).
+
+> Jinja Orchestrator versions: 7.2-7.6
+
+Internet access can be provided to CE VRFs with an optional `allow_dia` parameter (set per LAN interface, 
+although effectively it is applied to the entire CE VRF):
 
 ```j2
 {% set profiles = {
@@ -393,9 +398,6 @@ models (FortiGate-VM). To use a hardware-based (NPU) link instead, the interface
 %}
 ```
 
-> NOTE: The 'options' structure has been introduced only in the Jinja Orchestrator 7.4.  
-> In the versions up to 7.2, the 'leak_npu_link' parameter is configured under the interface, same as the 'allow_dia'.
-
 Note that the `allow_dia` variable is **stateful**. It means that changing it to "false" (or removing it) will cause deletion of the 
 previously configured inter-VRF links and of the generated static default routes. 
 
@@ -404,6 +406,40 @@ previously configured inter-VRF links and of the generated static default routes
 > During offline rendering (without the FortiManager), this method is not available. As a result, stateful enforcement is somewhat limited.
 > It is based on the list of VRFs configured under the region. It requires the `force_cleanup` mode to be enabled (unlike the FortiManager-based 
 > method which does not require extra configuration).
+
+We highlight again that the above explanation regarding the Internet access DOES NOT apply to the version 8.0 (keep reading).
+
+> Jinja Orchestrator versions: 8.0
+
+Due to a significant design enhancement in FOS 8.0, we no longer generate the inter-VRF links in this version.
+The Internet access can be provided to CE VRFs by leaking default routes and skipping VRF match in the firewall policies. 
+
+- In FortiManager-based deployment, both elements are outside the scope of the Jinja Orchestrator, and therefore
+  we DO NOT do anything. 
+
+- During offline rendering (without the FortiManager), we DO generate the necessary configuration (both the default route 
+  and the `set skip-vrf-match enable` option in the firewall policies), if the `allow_dia` parameter is enabled on the LAN 
+  interface corresponding to the CE VRF in question (similar to the 7.2-7.4 syntax):
+
+  ```j2
+  {% set profiles = {
+      'MyBranch': {
+        'interfaces': [
+          {
+            'name': 'internal5',
+            'role': 'lan',
+            'ip': lan_ip,
+            'vrf': 11,
+            'allow_dia': true
+          }
+        ]
+      }     
+    }
+  %}
+  ```
+
+In the other words, we retain the same syntax in the Project Template, but now the `allow_dia` parameter has significance 
+only during the offline rendering. In FortiManager-based deployment it is ignored and therefore not mandatory.
 
 ## Inbound Access
 

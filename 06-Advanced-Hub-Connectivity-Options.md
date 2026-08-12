@@ -55,7 +55,7 @@ To summarize:
 
 - In Full-Mesh, a Spoke builds tunnels from each of its WAN links towards each of the overlay endpoints on the Hub.
 
-The good news is: our Jinja Templates now allow you to build these topologies! But only for the "BGP on Loopback" designs (including the multi-vrf one). That's due to the limitations of the "BGP per Overlay" design itself. 
+The good news is: our Jinja Orchestrator allows you to build these topologies!
 
 Let's see how to configure it and what results you will get.
 
@@ -90,8 +90,6 @@ solves the previous problem, but wouldn't it be really cool if the Jinja Templat
 # The New Logic
 
 After thinking for a while, we have implemented both options: the automatic (implicit) one and the manual (explicit) one.
-
-The new changes apply only to the "BGP on Loopback" designs ("bgp-on-loopback" and "bgp-on-loopback-multi-vrf").  They are currently implemented only for the `release/7.2` branch. 
 
 ## Automatic method
 

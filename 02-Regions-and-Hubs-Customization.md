@@ -7,7 +7,6 @@
 | `as`          | regions | AS number of the region                     | e.g. '65001'         | -(!)    | yes      |
 | `lan_summary` | regions | Regional LAN summary                        | e.g. '10.0.0.0/16'   | -       | yes      |
 | `lo_summary`  | regions | Regional loopback summary                   | e.g. '10.200.1.0/24' | -       | yes      |
-| `pe_vrf`      | regions | PE VRF for multi-VRF deployment (up to 7.2) | \<int\>              | 1       | yes      |
 
 | Variable      | Scope        | Description                       | Values               | Default | stateful |
 |---------------|--------------|-----------------------------------|----------------------|---------|----------|
