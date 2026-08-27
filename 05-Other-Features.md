@@ -218,3 +218,55 @@ On Hubs:
 - Delete unused static route entry 103 (reserved for the regional loopback summary)
 - Only versions 7.2-7.6: Cleanup unused inter-VRF links based on the region's VRF list (can be used for offline rendering)
 - Delete unused "TheCA" CRL entry
+
+
+# Platform-specific Rendering
+
+> Jinja Orchestrator versions: 7.6+
+
+| Variable          | Scope                       | Description                       | Values       | Default |
+|-------------------|-----------------------------|-----------------------------------|--------------|---------|
+| `hw_switch_vlan`  | project or profiles.options | virtual-switch-vlan support       | true / false | true    |
+
+As a general rule, the Jinja Orchestrator does not handle platform-specific differences and limitations.
+For example, if a certain feature is not supported by a specific hardware platform, it is the responsibility of the user 
+to not use it in the Project Template.
+
+However, in certain cases the Jinja Orchestrator might attempt to set or unset CLI commands that do not exist on certain platforms, 
+causing install failures. To address this, we introduce special flags that can instruct the Jinja Orchestrator not to apply certain
+CLI to certain devices. These flags can be either configured globally (on the project level) or overriden per profile, using the `options` structure.
+
+At the moment of this writing, there is only one such flag:
+
+## hw_switch_vlan
+
+As covered in the [Bridging](03-Underlay-Customization#bridging) section, we automatically enable/disable virtual VLAN switch, 
+based on the definition of the bridge in the Project Template.
+On certain new platforms (such as FortiGate-30G), the virtual VLAN switch is not supported and the respective CLI is not present, 
+hence even an attempt to _disable_ it results in the install failure. To address this, the user should set the flag to "false". 
+
+In the following example, this is done in the profile options:
+
+```j2
+{% set profiles = {
+    'MyBranch-30G': {
+      'options': {
+         'hw_switch_vlan': false,
+      }
+      'interfaces': [
+         # ...
+      ]
+    }     
+  }
+%}
+```
+
+A more sophisticated approach uses a special variable exposed by the FortiManager indicating the device platform. 
+Here we globally configure that `hw_switch_vlan` should be "false" on the FortiGate-30G:
+
+```j2
+{% set hw_switch_vlan = (DVMDB.platform != "FortiGate-30G") %}
+```
+
+The last example works only in case of the FortiManager-based rendering, but for the offline rendering it can be replaced with 
+a custom user-defined variable (such as `platform`). 

@@ -1,6 +1,17 @@
 # Changelog
 
+## Release 8.0
+
+**27.08.2026**
+
+   - Add 'hw_switch_vlan' flag for platforms without virtual-switch-vlan support, such as 30G ([more info](05-Other-Features#hw_switch_vlan))
+
+
 ## Release 7.6
+
+**27.08.2026**
+
+   - Add 'hw_switch_vlan' flag for platforms without virtual-switch-vlan support, such as 30G ([more info](05-Other-Features#hw_switch_vlan))
 
 **19.06.2026**
 
