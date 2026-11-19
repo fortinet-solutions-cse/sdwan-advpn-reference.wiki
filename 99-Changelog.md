@@ -2,12 +2,21 @@
 
 ## Release 8.0
 
+**19.09.2026**
+
+   - Fix: set VRF only on Layer3 interfaces
+
 **27.08.2026**
 
    - Add 'hw_switch_vlan' flag for platforms without virtual-switch-vlan support, such as 30G ([more info](05-Other-Features#hw_switch_vlan))
 
 
 ## Release 7.6
+
+**19.09.2026**
+
+   - Fix: set VRF only on Layer3 interfaces
+   - Fix: support 512 VRFs
 
 **27.08.2026**
 

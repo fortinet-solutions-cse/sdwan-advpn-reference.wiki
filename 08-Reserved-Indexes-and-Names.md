@@ -98,7 +98,7 @@ end
 
 ## VLANs
 
-IDs starting from 4000 for NPU links: `{{ 4000 + i.vrf }}` (only up to 7.6)
+IDs starting from 3000 for NPU links: `{{ 3000 + i.vrf }}` (only up to 7.6)
 
 # Values
 

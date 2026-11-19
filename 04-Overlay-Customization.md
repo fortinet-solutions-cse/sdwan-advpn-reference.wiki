@@ -82,7 +82,7 @@ Each peering must contain the `dynamic_bgp` value ("true" for RR-less, "false" f
 | Variable           | Scope   | Description                                          | Values                 | Default         | stateful |
 |--------------------|---------|------------------------------------------------------|------------------------|-----------------|----------|
 | `pe_vrf`           | project | PE VRF for multi-VRF deployments                     | \<int\>                | 1               | yes      |
-| `vrf_leak_summary` | project | Internal subnet to use for inter-VRF links (7.2-7.6) | e.g. '10.200.255.0/24' | 10.200.255.0/24 | yes      |
+| `vrf_leak_summary` | project | Internal subnet to use for inter-VRF links (7.2-7.6) | e.g. '10.200.252.0/22' | 10.200.252.0/22 | yes      |
 | `vrf_rt_as`        | project | Base ASN to use for RD/RT values                     | e.g. '65000'           | 65000           | yes      |
 
 This unified design flavor can be used both for single-VRF is multi-VRF deployments.
