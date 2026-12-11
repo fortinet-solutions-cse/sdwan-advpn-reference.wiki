@@ -453,7 +453,8 @@ Example:
       'lo_bgp': '10.200.1.253',
       'overlays': {
         'INET': {
-          'wan_ip': '100.64.1.1'
+          'wan_ip': '100.64.1.1',
+          'hub2hub': false
         },
         'BB': {
           'wan_ip': '172.16.1.5'
@@ -465,7 +466,8 @@ Example:
       'lo_bgp': '10.200.2.253',      
       'overlays': {
         'INET': {
-          'wan_ip': '100.64.4.1'
+          'wan_ip': '100.64.4.1',
+          'hub2hub': false
         },
         'BB': {
           'wan_ip': '172.16.4.5'
